@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyBig5Vote</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0b;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#111715;border-bottom:1px solid #333}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#e23b4b}
+nav{display:flex;gap:10px;margin-top:18px}
+button{padding:12px;border:1px solid #444;border-radius:9px;background:#202724;color:white;cursor:pointer}
+button.active,.send{background:#d93649;border-color:#d93649}
+main{max-width:950px;margin:auto;padding:20px}
+.hero,.panel{background:#141b18;border:1px solid #303a34;border-radius:16px;padding:20px;margin:18px 0}
+.hero h1{font-size:38px}
+.red{color:#e23b4b}
+.muted{color:#aab5ae}
+.filters{display:flex;gap:8px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.person{text-align:left;min-height:70px}
+.person.selected{background:#421b23;border-color:#e23b4b}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #333;gap:10px}
+select{background:#202724;color:white;padding:10px;border:1px solid #444;border-radius:8px}
+.hidden{display:none}
+.legal{font-size:12px;color:#aaa;line-height:1.6;margin:30px 0}
+@media(max-width:500px){.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MY<span>BIG5</span>VOTE</div>
+<div class="muted">BAĞIMSIZ HAYRAN OYLAMASI · SEASON 2</div>
+<nav>
+<button class="active" data-tab="vote">Oylama</button>
+<button data-tab="dream">Hayal Grubu</button>
+<button data-tab="results">Sonuçlar</button>
+</nav>
+</header>
+<main>
+<section class="hero">
+<p class="red">BIG5 SEASON 2</p>
+<h1>Favorini seç.<br><span class="red">Oyunla destekle.</span></h1>
+<p class="muted">Beş farklı kategoride beş farklı yarışmacıya oy ver.</p>
+</section>
+
+<section id="vote" class="panel">
+<h2>Oylarını kullan</h2>
+<p class="muted">Her kategoride farklı bir yarışmacı seç.</p>
+<div class="filters">
+<button class="active" data-filter="all">Tümü</button>
+<button data-filter="Kadın">Kadınlar</button>
+<button data-filter="Erkek">Erkekler</button>
+</div>
+<div id="people" class="grid"></div>
+<h3>Oy dağılımın</h3>
+<div id="votes"></div>
+<p id="count" class="muted">0 / 5 seçim</p>
+<button id="send" class="send" disabled>Oylarımı Gönder</button>
+<p class="muted">Oylama sistemi henüz sunucuya bağlanmamıştır.</p>
+</section>
+
+<section id="dream" class="panel hidden">
+<h2>Hayal Grubunu Kur</h2>
+<div id="roles"></div>
+<button id="save">Hayal Grubumu Kaydet</button>
+<p id="msg" class="muted"></p>
+</section>
+
+<section id="results" class="panel hidden">
+<h2>Sonuçlar</h2>
+<p class="muted">Canlı sonuçlar veritabanı bağlantısından sonra gösterilecek.</p>
+</section>
+
+<div class="legal">
+<b>YASAL BİLGİLENDİRME</b><br>
+Mybig5vote, tamamen bağımsız olarak oluşturulmuş bir hayran oylama platformudur. BIG5 veya yapımcılarıyla resmî bir bağlantısı, ortaklığı ya da sponsorluğu bulunmamaktadır.<br>
+Yarışmacılara ait isim, fotoğraf ve diğer içeriklerin hakları ilgili sahiplerine aittir. Bu platformun amacı yalnızca hayranların eğlence ve oylama etkinliğine katılmasını sağlamaktır.
+</div>
+</main>
+
+<script>
+const people=[
+["Daria Türker","Kadın"],["Yağmur Aydın","Kadın"],
+["Ezgi Güçlü","Kadın"],["Zeynep Taşbaşı","Kadın"],
+["Ece Nur Bağış","Kadın"],["Belinay Çebi","Kadın"],
+["Fatime Kıtay","Kadın"],["Naz Lal Ceyhan","Kadın"],
+["Cybelle Sude Güçlüer","Kadın"],["Beril Turhanlar","Kadın"],
+["Ecem Eser","Kadın"],["Lara Louise Wellington","Kadın"],
+["Ayşe Ayin","Kadın"],
+["Kıvanç Öztürk","Erkek"],["Poyraz Mert","Erkek"],
+["Ömür Özkapıcı","Erkek"],["Efe Adabaş","Erkek"],
+["Demir Demircioğlu","Erkek"],["Taha Yıldız","Erkek"],
+["Ömer Uygur","Erkek"],["Harun Gülbahar","Erkek"],
+["Berkay Kendigül","Erkek"],["Yiğit Güney","Erkek"],
+["Ömer Faruk Kabak","Erkek"],["Arda Özal","Erkek"],
+["Emir Kolçe","Erkek"],["Arda Çatak","Erkek"],
+["Baran Güven","Erkek"]
+];
+
+const cats=["Main Dancer","Main Vocal","Lead Vocal","Visual","All-Rounder"];
+const roles=["Main Vocal","Lead Vocal","Sub Vocal 1","Sub Vocal 2","Main Dancer"];
+let chosen={},dream={},filter="all";
+
+function draw(){
+ const p=document.querySelector("#people");
+ p.innerHTML="";
+ people.filter(x=>filter==="all"||x[1]===filter).forEach(([n,g])=>{
+  const b=document.createElement("button");
+  b.className="person"+(Object.values(chosen).includes(n)?" selected":"");
+  b.textContent=n+" · "+g;
+  b.onclick=()=>{
+   const old=Object.keys(chosen).find(k=>chosen[k]===n);
+   if(old) delete chosen[old];
+   else if(Object.keys(chosen).length<5)
+    chosen[cats.find(c=>!chosen[c])]=n;
+   draw();
+  };
+  p.append(b);
+ });
+ document.querySelector("#votes").innerHTML=cats.map(c=>
+  `<div class="row"><b>${c}</b><span>${chosen[c]||"Seçilmedi"}</span></div>`
+ ).join("");
+ const count=Object.keys(chosen).length;
+ document.querySelector("#count").textContent=count+" / 5 seçim";
+ document.querySelector("#send").disabled=count!==5;
+ document.querySelector("#roles").innerHTML=roles.map(r=>
+  `<div class="row"><b>${r}</b><select data-role="${r}">
+  <option value="">Yarışmacı seç</option>
+  ${people.map(x=>`<option>${x[0]}</option>`).join("")}
+  </select></div>`
+ ).join("");
+ document.querySelectorAll("[data-role]").forEach(s=>s.value=dream[s.dataset.role]||"");
+}
+
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ ["vote","dream","results"].forEach(id=>
+  document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab)
+ );
+});
+
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{
+ filter=b.dataset.filter;
+ document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));
+ draw();
+});
+
+document.querySelector("#send").onclick=()=>{
+ alert("E-posta doğrulaması ve veritabanı bağlantısı henüz kurulmadı.");
+};
+
+document.querySelector("#roles").onchange=e=>{
+ if(e.target.dataset.role){
+  const v=e.target.value;
+  if(v&&Object.entries(dream).some(([k,x])=>k!==e.target.dataset.role&&x===v)){
+   alert("Her role farklı yarışmacı seçmelisin.");
+   e.target.value="";
+   return;
+  }
+  dream[e.target.dataset.role]=v;
+ }
+};
+
+document.querySelector("#save").onclick=()=>{
+ document.querySelector("#msg").textContent=
+ roles.every(r=>dream[r])?"Hayal grubu hazır.":"Beş rolün tamamını seç.";
+};
+
+draw();
+</script>
+</body>
+</html>
