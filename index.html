@@ -215,54 +215,138 @@ async function refreshSession(){
  validateVote();
  validateDream();
 }
+/* E-posta başına kalıcı 60 saniyelik bekleme */
+const EMAIL_COOLDOWN_SECONDS = 60;
+const EMAIL_COOLDOWN_KEY = 'mybig5vote_email_cooldown_';
+let emailCooldownTimer = null;
+let emailCooldownUntil = 0;
+let activeCooldownEmail = '';
 
-/* E-posta gönderiminde 60 saniyelik bekleme */
-let emailCooldownUntil=0;
-let emailCooldownTimer=null;
-
-function startEmailCooldown(seconds=60){
- emailCooldownUntil=Date.now()+seconds*1000;
- $('sendCode').disabled=true;
- clearInterval(emailCooldownTimer);
-
- const update=()=>{
-  const left=Math.max(0,Math.ceil((emailCooldownUntil-Date.now())/1000));
-  if(left>0){
-   $('sendCode').textContent=`Tekrar gönder (${left} sn)`;
-  }else{
-   clearInterval(emailCooldownTimer);
-   $('sendCode').disabled=false;
-   $('sendCode').textContent='Kod gönder';
-  }
- };
- update();
- emailCooldownTimer=setInterval(update,1000);
+function getCooldownKey(email) {
+  return EMAIL_COOLDOWN_KEY + email.trim().toLowerCase();
 }
 
-$('sendCode').onclick=async()=>{
- const email=$('email').value.trim();
- if(Date.now()<emailCooldownUntil)return;
- if(!email){
-  msg('authStatus','Önce e-posta adresini yaz.','bad');
-  return;
- }
+function startEmailCooldown(email) {
+  activeCooldownEmail = email.trim().toLowerCase();
+  emailCooldownUntil = Date.now() + EMAIL_COOLDOWN_SECONDS * 1000;
 
- $('sendCode').disabled=true;
- $('sendCode').textContent='Gönderiliyor…';
+  try {
+    localStorage.setItem(
+      getCooldownKey(activeCooldownEmail),
+      String(emailCooldownUntil)
+    );
+  } catch (_) {}
 
- const {error}=await sb.auth.signInWithOtp({
-  email,
-  options:{shouldCreateUser:true}
- });
+  $('sendCode').disabled = true;
+  clearInterval(emailCooldownTimer);
 
- startEmailCooldown(60);
+  const update = () => {
+    const left = Math.max(
+      0,
+      Math.ceil((emailCooldownUntil - Date.now()) / 1000)
+    );
 
- if(error){
-  msg('authStatus','Kod gönderilemedi: '+error.message,'bad');
- }else{
-  msg('authStatus','E-posta gönderim isteği alındı. Gelen 6 haneli kodu gir. Spam klasörünü de kontrol et.','good');
- }
+    if (left > 0) {
+      $('sendCode').textContent = `Tekrar gönder (${left} sn)`;
+    } else {
+      clearInterval(emailCooldownTimer);
+      $('sendCode').disabled = false;
+      $('sendCode').textContent = 'Kod gönder';
+
+      try {
+        localStorage.removeItem(getCooldownKey(activeCooldownEmail));
+      } catch (_) {}
+
+      emailCooldownUntil = 0;
+    }
+  };
+
+  update();
+  emailCooldownTimer = setInterval(update, 1000);
+}
+
+$('email').addEventListener('input', () => {
+  const email = $('email').value.trim().toLowerCase();
+  clearInterval(emailCooldownTimer);
+
+  if (!email) {
+    emailCooldownUntil = 0;
+    $('sendCode').disabled = false;
+    $('sendCode').textContent = 'Kod gönder';
+    return;
+  }
+
+  let saved = 0;
+  try {
+    saved = Number(localStorage.getItem(getCooldownKey(email)) || 0);
+  } catch (_) {}
+
+  if (saved > Date.now()) {
+    activeCooldownEmail = email;
+    emailCooldownUntil = saved;
+    $('sendCode').disabled = true;
+
+    const update = () => {
+      const left = Math.max(0, Math.ceil((saved - Date.now()) / 1000));
+      if (left > 0) {
+        $('sendCode').textContent = `Tekrar gönder (${left} sn)`;
+      } else {
+        clearInterval(emailCooldownTimer);
+        $('sendCode').disabled = false;
+        $('sendCode').textContent = 'Kod gönder';
+        emailCooldownUntil = 0;
+        try {
+          localStorage.removeItem(getCooldownKey(email));
+        } catch (_) {}
+      }
+    };
+
+    update();
+    emailCooldownTimer = setInterval(update, 1000);
+  } else {
+    emailCooldownUntil = 0;
+    $('sendCode').disabled = false;
+    $('sendCode').textContent = 'Kod gönder';
+  }
+});
+
+$('sendCode').onclick = async () => {
+  const email = $('email').value.trim();
+
+  if (!email) {
+    msg('authStatus', 'Önce e-posta adresini yaz.', 'bad');
+    return;
+  }
+
+  let saved = 0;
+  try {
+    saved = Number(localStorage.getItem(getCooldownKey(email)) || 0);
+  } catch (_) {}
+
+  if (saved > Date.now()) {
+    startEmailCooldown(email);
+    return;
+  }
+
+  startEmailCooldown(email);
+  $('sendCode').textContent = 'Gönderiliyor…';
+
+  const { error } = await sb.auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: true }
+  });
+
+  if (error) {
+    msg('authStatus', 'Kod gönderilemedi: ' + error.message, 'bad');
+  } else {
+    msg(
+      'authStatus',
+      'E-posta gönderim isteği alındı. Gelen 6 haneli kodu gir. Spam klasörünü de kontrol et.',
+      'good'
+    );
+  }
 };
+
 
 $('verifyCode').onclick=async()=>{
  const email=$('email').value.trim();
