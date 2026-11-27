@@ -130,14 +130,37 @@ async function refreshSession(){
  }
  validateVote(); validateDream();
 }
+
+/* E-posta kodu için 60 saniyelik bekleme */
+let emailCooldownUntil = 0;
+let emailCooldownTimer = null;
+function startEmailCooldown(seconds=60){
+ emailCooldownUntil = Date.now() + seconds*1000;
+ $('sendCode').disabled = true;
+ clearInterval(emailCooldownTimer);
+ const update = () => {
+  const left = Math.max(0, Math.ceil((emailCooldownUntil-Date.now())/1000));
+  if(left > 0){
+   $('sendCode').textContent = `Tekrar gönder (${left} sn)`;
+  } else {
+   clearInterval(emailCooldownTimer);
+   $('sendCode').disabled = false;
+   $('sendCode').textContent = 'Kod gönder';
+  }
+ };
+ update();
+ emailCooldownTimer = setInterval(update, 1000);
+}
 $('sendCode').onclick=async()=>{
  const email=$('email').value.trim();
+ if(Date.now() < emailCooldownUntil) return;
  if(!email){msg('authStatus','Önce e-posta adresini yaz.','bad');return;}
  $('sendCode').disabled=true;
+ $('sendCode').textContent='Gönderiliyor…';
  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
- $('sendCode').disabled=false;
- if(error) msg('authStatus','Kod gönderilemedi: '+error.message,'bad');
- else msg('authStatus','E-posta gönderildi. Gelen 6 haneli kodu aşağıya yaz. Spam klasörünü de kontrol et.','good');
+ startEmailCooldown(60);
+ if(error) msg('authStatus','Kod gönderilemedi: '+error.message+' 60 saniye bekleyip yalnızca bir kez tekrar dene.','bad');
+ else msg('authStatus','E-posta gönderim isteği alındı. Gelen 6 haneli kodu gir. Spam klasörünü de kontrol et. 60 saniye içinde tekrar kod isteme.','good');
 };
 $('verifyCode').onclick=async()=>{
  const email=$('email').value.trim(), token=$('otp').value.trim();
@@ -206,4 +229,4 @@ renderVote();renderDream();refreshSession();loadResults();
 })();
 </script>
 </body>
- </html>
+</html>
