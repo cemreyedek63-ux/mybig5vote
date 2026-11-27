@@ -27,6 +27,7 @@ input,select{background:#202724;color:white;border:1px solid #505b54;border-radi
 .hidden{display:none!important}
 .notice{padding:12px;border-radius:9px;background:#202724;margin:10px 0}
 .bad{color:#ff9aa5}.good{color:#9be0ae}
+.danger{background:#3a171d;border-color:#a83242;color:#ffb4bd}
 .legal{font-size:12px;color:#999;line-height:1.6;margin:26px 0}
 @media(max-width:560px){h1{font-size:29px}.authgrid{grid-template-columns:1fr}}
 </style>
@@ -59,6 +60,8 @@ input,select{background:#202724;color:white;border:1px solid #505b54;border-radi
   </div>
   <div id="authStatus" class="notice muted">Henüz giriş yapılmadı.</div>
   <button id="signOut" class="hidden">Çıkış yap</button>
+  <button id="deleteAccount" class="danger hidden">Hesabımı sil</button>
+  <p class="hint muted">Hesap silme işlemi geri alınamaz. Hesabına ait oylar ve hayal grubu da silinir.</p>
  </section>
 
  <section id="vote" class="panel">
@@ -150,6 +153,12 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({
  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
 
+function updateAccountButtons(){
+ const loggedIn=!!session;
+ $('signOut').classList.toggle('hidden',!loggedIn);
+ $('deleteAccount').classList.toggle('hidden',!loggedIn);
+}
+
 function renderVote(){
  const div=$('division').value;
  $('categoryChoices').innerHTML=categories.map(c=>
@@ -198,12 +207,11 @@ async function refreshSession(){
  if(session){
   $('authStatus').textContent='Giriş yapıldı: '+(session.user.email||'doğrulanmış hesap');
   $('authStatus').className='notice good';
-  $('signOut').classList.remove('hidden');
  }else{
   $('authStatus').textContent='Henüz giriş yapılmadı.';
   $('authStatus').className='notice muted';
-  $('signOut').classList.add('hidden');
  }
+ updateAccountButtons();
  validateVote();
  validateDream();
 }
@@ -281,6 +289,55 @@ $('verifyCode').onclick=async()=>{
 $('signOut').onclick=async()=>{
  await sb.auth.signOut();
  await refreshSession();
+};
+
+/* Hesap ve hesaba ait verileri sil */
+$('deleteAccount').onclick=async()=>{
+ if(!session){
+  msg('authStatus','Hesabı silmek için önce giriş yapmalısın.','bad');
+  return;
+ }
+
+ const confirmation=prompt(
+  'Hesabını ve bu hesaba ait oyları silmek için SİL yaz.'
+ );
+
+ if(confirmation!=='SİL')return;
+
+ const approved=confirm(
+  'Bu işlem geri alınamaz. Hesabın, oyların ve hayal grubun silinecek. Emin misin?'
+ );
+
+ if(!approved)return;
+
+ const button=$('deleteAccount');
+ button.disabled=true;
+ button.textContent='Hesap siliniyor…';
+
+ try{
+  const {data,error}=await sb.functions.invoke('delete-account',{
+   body:{confirmation:'SİL'}
+  });
+
+  if(error||!data?.success){
+   const detail=data?.error||error?.message||'Bilinmeyen hata';
+   msg('authStatus','Hesap silinemedi: '+detail,'bad');
+   button.disabled=false;
+   button.textContent='Hesabımı sil';
+   return;
+  }
+
+  await sb.auth.signOut();
+  session=null;
+  updateAccountButtons();
+  alert('Hesabın ve hesabına ait veriler silindi.');
+  location.reload();
+
+ }catch(error){
+  msg('authStatus','Silme işlemi sırasında hata oluştu: '+error.message,'bad');
+  button.disabled=false;
+  button.textContent='Hesabımı sil';
+ }
 };
 
 $('division').onchange=()=>{
@@ -423,12 +480,11 @@ sb.auth.onAuthStateChange((_event,s)=>{
  if(session){
   $('authStatus').textContent='Giriş yapıldı: '+(session.user.email||'doğrulanmış hesap');
   $('authStatus').className='notice good';
-  $('signOut').classList.remove('hidden');
  }else{
   $('authStatus').textContent='Henüz giriş yapılmadı.';
   $('authStatus').className='notice muted';
-  $('signOut').classList.add('hidden');
  }
+ updateAccountButtons();
  validateVote();
  validateDream();
 });
@@ -441,4 +497,3 @@ loadResults();
 </script>
 </body>
 </html>
-The
