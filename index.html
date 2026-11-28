@@ -3,53 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b0b">
 <title>MyBig5Vote · Season 2</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090b0b;--panel:#141b18;--line:#303a34;--red:#d93649;--muted:#aab5ae}
+:root{
+ --bg:#090b0b;
+ --panel:#141a17;
+ --panel2:#1b2420;
+ --line:#303b34;
+ --pink:#e99bb8;
+ --pink2:#f2b5ca;
+ --red:#d93649;
+ --green:#a8cdb4;
+ --muted:#aab5ae;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;background:#111715;border-bottom:1px solid #333}
-.logo{font-size:26px;font-weight:800}.logo span{color:#e23b4b}
-header small{color:var(--muted)}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:#fff;
+ font-family:Arial,sans-serif;
+}
 button,input,select{font:inherit}
-button{padding:11px 14px;border:1px solid #444;border-radius:9px;background:#202724;color:#fff;cursor:pointer}
+button{
+ padding:11px 15px;border:1px solid #465149;
+ border-radius:10px;background:#202923;color:#fff;
+ cursor:pointer;transition:.2s;
+}
+button:hover{border-color:var(--pink)}
 button:disabled{opacity:.45;cursor:not-allowed}
-button.active,.primary{background:var(--red);border-color:var(--red)}
-main{max-width:960px;margin:auto;padding:18px}
-.panel,.hero{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin:16px 0}
-h1{font-size:36px;margin:8px 0}
-.red{color:#e23b4b}.muted,.hint{color:var(--muted);line-height:1.5}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #303a34;flex-wrap:wrap}
-input,select{background:#202724;color:white;border:1px solid #505b54;border-radius:8px;padding:11px;width:100%;max-width:100%}
-.authgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.active,.primary{
+ background:var(--red);border-color:var(--red);color:#fff;
+}
+header{
+ position:relative;z-index:5;
+ padding:17px 22px;
+ background:rgba(13,18,15,.96);
+ border-bottom:1px solid var(--line);
+}
+.header-inner{
+ max-width:1120px;margin:auto;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:16px;flex-wrap:wrap;
+}
+.logo{
+ font-size:25px;font-weight:900;letter-spacing:-1px;
+}
+.logo span{color:var(--pink)}
+.header-right{display:flex;align-items:center;gap:10px}
+.account-button{
+ border-color:#536157;border-radius:30px;
+ background:#202923;padding:10px 17px;
+}
+.menu-button{display:none}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{border-radius:30px;padding:10px 16px}
+main{max-width:1060px;margin:auto;padding:22px}
+.hero{
+ position:relative;overflow:hidden;
+ min-height:390px;margin:22px 0 28px;
+ padding:38px 35px;
+ border:1px solid #354139;border-radius:23px;
+ background:
+ radial-gradient(ellipse at 85% 15%,rgba(169,205,180,.13),transparent 40%),
+ radial-gradient(ellipse at 15% 100%,rgba(233,155,184,.11),transparent 45%),
+ linear-gradient(135deg,#18211c,#101512 70%);
+ display:flex;align-items:center;
+}
+.hero-content{position:relative;z-index:2;max-width:590px}
+.eyebrow{
+ color:var(--green);font-size:12px;font-weight:800;
+ letter-spacing:2px;
+}
+.hero h1{
+ font-size:clamp(36px,6vw,58px);
+ line-height:1.08;letter-spacing:-2px;
+ margin:17px 0;
+}
+.pink{color:var(--pink)}
+.hero-description{
+ color:#c0c9c2;font-size:16px;
+ line-height:1.7;max-width:520px;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hero-actions button{padding:13px 20px;border-radius:30px}
+.secondary{
+ background:transparent;border-color:#67736a;
+}
+.independent{
+ color:var(--green);font-size:12px;margin-top:22px;
+}
+.stage-art{
+ position:absolute;right:2%;bottom:0;
+ width:39%;height:85%;
+ display:flex;align-items:flex-end;justify-content:center;
+ gap:9px;opacity:.88;pointer-events:none;
+}
+.stage-art:before{
+ content:"";position:absolute;bottom:0;left:0;right:0;height:38%;
+ background:linear-gradient(transparent,rgba(0,0,0,.7));
+}
+.silhouette{
+ position:relative;display:block;
+ width:35px;height:145px;
+ background:linear-gradient(180deg,#080a09,#030404);
+ border-radius:45% 45% 8px 8px;
+ box-shadow:0 0 25px rgba(233,155,184,.08);
+}
+.silhouette:before{
+ content:"";position:absolute;
+ width:30px;height:30px;border-radius:50%;
+ background:#080a09;top:-23px;left:2px;
+}
+.silhouette:nth-child(2),.silhouette:nth-child(5){
+ height:190px;width:42px;
+}
+.silhouette:nth-child(2):before,.silhouette:nth-child(5):before{
+ width:34px;height:34px;top:-27px;left:4px;
+}
+.silhouette:nth-child(3){height:160px}
+.silhouette:nth-child(4){height:175px}
+.silhouette:nth-child(6){height:135px}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:17px;padding:22px;margin:18px 0;
+}
+h2{margin:0 0 10px;font-size:23px}
+h3{color:var(--pink);margin-top:25px}
+.row{
+ display:flex;justify-content:space-between;
+ gap:12px;align-items:center;
+ padding:12px 0;border-bottom:1px solid #303a34;
+ flex-wrap:wrap;
+}
+input,select{
+ background:#202923;color:white;
+ border:1px solid #505b54;border-radius:9px;
+ padding:12px;width:100%;max-width:100%;
+}
+select{max-width:270px}
+.authgrid{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
 .hidden{display:none!important}
-.notice{padding:12px;border-radius:9px;background:#202724;margin:10px 0}
-.bad{color:#ff9aa5}.good{color:#9be0ae}
-.danger{background:#3a171d;border-color:#a83242;color:#ffb4bd}
-.legal{font-size:12px;color:#999;line-height:1.6;margin:26px 0}
-@media(max-width:560px){h1{font-size:29px}.authgrid{grid-template-columns:1fr}}
+.notice{
+ padding:13px;border-radius:10px;
+ background:#202923;margin:12px 0;
+}
+.muted,.hint{color:var(--muted);line-height:1.6}
+.bad{color:#ff9aa5}
+.good{color:#9be0ae}
+.danger{
+ background:#3a171d;border-color:#a83242;color:#ffb4bd;
+}
+.legal{
+ font-size:12px;color:#929d95;
+ line-height:1.7;margin:32px 0 20px;
+ padding:17px;border-top:1px solid var(--line);
+}
+@media(max-width:700px){
+ header{padding:15px}
+ .header-inner{gap:13px}
+ .menu-button{display:block}
+ nav{
+  display:none;width:100%;padding-top:10px;
+  border-top:1px solid var(--line);
+ }
+ nav.open{display:flex}
+ nav button{flex:1}
+ main{padding:13px}
+ .hero{
+  min-height:480px;padding:27px 22px;
+  align-items:flex-start;
+ }
+ .hero-content{max-width:100%}
+ .hero h1{font-size:39px}
+ .hero-description{font-size:14px;max-width:95%}
+ .stage-art{
+  width:90%;height:42%;right:5%;
+  opacity:.55;gap:7px;
+ }
+ .silhouette{height:95px;width:26px}
+ .silhouette:before{width:23px;height:23px;top:-18px}
+ .silhouette:nth-child(2),.silhouette:nth-child(5){
+  height:125px;width:31px;
+ }
+ .silhouette:nth-child(2):before,.silhouette:nth-child(5):before{
+  width:26px;height:26px;top:-21px;left:3px;
+ }
+ .silhouette:nth-child(3){height:105px}
+ .silhouette:nth-child(4){height:115px}
+ .silhouette:nth-child(6){height:90px}
+ .panel{padding:17px}
+ .authgrid{grid-template-columns:1fr}
+ .row select{max-width:100%;width:100%}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">MY<span>BIG5</span>VOTE</div>
- <small>BAĞIMSIZ HAYRAN OYLAMASI · SEASON 2</small>
- <nav>
-  <button class="active" data-tab="vote">Oylama</button>
-  <button data-tab="dream">Hayal Grubu</button>
-  <button data-tab="results">Sonuçlar</button>
- </nav>
+ <div class="header-inner">
+  <div class="logo">MyBig5<span>Vote</span></div>
+  <div class="header-right">
+   <button class="account-button" id="accountJump">Hesabım</button>
+   <button class="menu-button" id="menuToggle" aria-label="Menüyü aç">☰</button>
+  </div>
+  <nav id="mainNav">
+   <button class="active" data-tab="vote">Oylama</button>
+   <button data-tab="dream">Hayal Grubu</button>
+   <button data-tab="results">Sonuçlar</button>
+  </nav>
+ </div>
 </header>
+
 <main>
  <section class="hero">
-  <p class="red">BIG5 SEASON 2</p>
-  <h1>Favorini seç.<br><span class="red">Oyunla destekle.</span></h1>
-  <p class="muted">E-posta adresini doğrula, beş kategoride beş farklı yarışmacıya oy ver.</p>
+  <div class="hero-content">
+   <div class="eyebrow">SEASON 2 · FAN VOTING</div>
+   <h1>Hayalindeki grubu <span class="pink">sen belirle!</span></h1>
+   <p class="hero-description">
+    Favori yarışmacılarını keşfet, oylamalara katıl
+    ve kendi ideal 5'li grubunu oluştur.
+   </p>
+   <div class="hero-actions">
+    <button class="primary" id="heroVote">Hemen Oy Ver</button>
+    <button class="secondary" id="howItWorks">Nasıl Çalışır?</button>
+   </div>
+   <div class="independent">✦ Bağımsız hayran topluluğu projesi</div>
+  </div>
+  <div class="stage-art" aria-hidden="true">
+   <i class="silhouette"></i>
+   <i class="silhouette"></i>
+   <i class="silhouette"></i>
+   <i class="silhouette"></i>
+   <i class="silhouette"></i>
+   <i class="silhouette"></i>
+  </div>
  </section>
 
- <section class="panel">
+ <section class="panel" id="accountPanel">
   <h2>Hesap doğrulama</h2>
   <p class="muted">Oy kullanmak için e-posta adresine gönderilen 6 haneli kodu gir.</p>
   <div class="authgrid">
@@ -69,7 +262,7 @@ input,select{background:#202724;color:white;border:1px solid #505b54;border-radi
   <p class="muted">Her kategoride bir yarışmacı seç. Beş seçimin de farklı olması gerekir.</p>
   <div class="row">
    <label for="division">Grup</label>
-   <select id="division" style="max-width:220px">
+   <select id="division">
     <option value="girlband">Kadınlar</option>
     <option value="boyband">Erkekler</option>
    </select>
@@ -84,7 +277,7 @@ input,select{background:#202724;color:white;border:1px solid #505b54;border-radi
   <p class="muted">Aynı gruptan beş farklı yarışmacı seç.</p>
   <div class="row">
    <label for="dreamDivision">Grup</label>
-   <select id="dreamDivision" style="max-width:220px">
+   <select id="dreamDivision">
     <option value="girlband">Kadınlar</option>
     <option value="boyband">Erkekler</option>
    </select>
@@ -98,7 +291,7 @@ input,select{background:#202724;color:white;border:1px solid #505b54;border-radi
   <h2>Canlı sonuçlar</h2>
   <div class="row">
    <label for="resultDivision">Grup</label>
-   <select id="resultDivision" style="max-width:220px">
+   <select id="resultDivision">
     <option value="girlband">Kadınlar</option>
     <option value="boyband">Erkekler</option>
    </select>
@@ -215,6 +408,7 @@ async function refreshSession(){
  validateVote();
  validateDream();
 }
+
 /* E-posta başına kalıcı 60 saniyelik bekleme */
 const EMAIL_COOLDOWN_SECONDS = 60;
 const EMAIL_COOLDOWN_KEY = 'mybig5vote_email_cooldown_';
@@ -346,7 +540,6 @@ $('sendCode').onclick = async () => {
     );
   }
 };
-
 
 $('verifyCode').onclick=async()=>{
  const email=$('email').value.trim();
@@ -555,9 +748,29 @@ document.querySelectorAll('[data-tab]').forEach(b=>{
   ['vote','dream','results'].forEach(id=>{
    $(id).classList.toggle('hidden',id!==b.dataset.tab);
   });
+  $('mainNav').classList.remove('open');
   if(b.dataset.tab==='results')loadResults();
  };
 });
+
+/* Yeni ana sayfa butonları ve mobil menü */
+$('menuToggle').onclick=()=>{
+ $('mainNav').classList.toggle('open');
+};
+
+$('accountJump').onclick=()=>{
+ $('accountPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ $('mainNav').classList.remove('open');
+};
+
+$('heroVote').onclick=()=>{
+ document.querySelector('[data-tab="vote"]').click();
+ $('vote').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+$('howItWorks').onclick=()=>{
+ $('accountPanel').scrollIntoView({behavior:'smooth',block:'start'});
+};
 
 sb.auth.onAuthStateChange((_event,s)=>{
  session=s;
