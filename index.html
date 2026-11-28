@@ -3,246 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b0b">
 <title>MyBig5Vote · Season 2</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
- --bg:#090b0b;
- --panel:#141a17;
- --panel2:#1b2420;
- --line:#303b34;
- --pink:#e99bb8;
- --pink2:#f2b5ca;
- --red:#d93649;
- --green:#a8cdb4;
- --muted:#aab5ae;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:#fff;
- font-family:Arial,sans-serif;
-}
-button,input,select{font:inherit}
-button{
- padding:11px 15px;border:1px solid #465149;
- border-radius:10px;background:#202923;color:#fff;
- cursor:pointer;transition:.2s;
-}
-button:hover{border-color:var(--pink)}
-button:disabled{opacity:.45;cursor:not-allowed}
-button.active,.primary{
- background:var(--red);border-color:var(--red);color:#fff;
-}
-header{
- position:relative;z-index:5;
- padding:17px 22px;
- background:rgba(13,18,15,.96);
- border-bottom:1px solid var(--line);
-}
-.header-inner{
- max-width:1120px;margin:auto;
- display:flex;align-items:center;justify-content:space-between;
- gap:16px;flex-wrap:wrap;
-}
-.logo{
- font-size:25px;font-weight:900;letter-spacing:-1px;
-}
-.logo span{color:var(--pink)}
-.header-right{display:flex;align-items:center;gap:10px}
-.account-button{
- border-color:#536157;border-radius:30px;
- background:#202923;padding:10px 17px;
-}
-.menu-button{display:none}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button{border-radius:30px;padding:10px 16px}
-main{max-width:1060px;margin:auto;padding:22px}
-.hero{
- position:relative;overflow:hidden;
- min-height:390px;margin:22px 0 28px;
- padding:38px 35px;
- border:1px solid #354139;border-radius:23px;
- background:
- radial-gradient(ellipse at 85% 15%,rgba(169,205,180,.13),transparent 40%),
- radial-gradient(ellipse at 15% 100%,rgba(233,155,184,.11),transparent 45%),
- linear-gradient(135deg,#18211c,#101512 70%);
- display:flex;align-items:center;
-}
-.hero-content{position:relative;z-index:2;max-width:590px}
-.eyebrow{
- color:var(--green);font-size:12px;font-weight:800;
- letter-spacing:2px;
-}
-.hero h1{
- font-size:clamp(36px,6vw,58px);
- line-height:1.08;letter-spacing:-2px;
- margin:17px 0;
-}
-.pink{color:var(--pink)}
-.hero-description{
- color:#c0c9c2;font-size:16px;
- line-height:1.7;max-width:520px;
-}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.hero-actions button{padding:13px 20px;border-radius:30px}
-.secondary{
- background:transparent;border-color:#67736a;
-}
-.independent{
- color:var(--green);font-size:12px;margin-top:22px;
-}
-.stage-art{
- position:absolute;right:2%;bottom:0;
- width:39%;height:85%;
- display:flex;align-items:flex-end;justify-content:center;
- gap:9px;opacity:.88;pointer-events:none;
-}
-.stage-art:before{
- content:"";position:absolute;bottom:0;left:0;right:0;height:38%;
- background:linear-gradient(transparent,rgba(0,0,0,.7));
-}
-.silhouette{
- position:relative;display:block;
- width:35px;height:145px;
- background:linear-gradient(180deg,#080a09,#030404);
- border-radius:45% 45% 8px 8px;
- box-shadow:0 0 25px rgba(233,155,184,.08);
-}
-.silhouette:before{
- content:"";position:absolute;
- width:30px;height:30px;border-radius:50%;
- background:#080a09;top:-23px;left:2px;
-}
-.silhouette:nth-child(2),.silhouette:nth-child(5){
- height:190px;width:42px;
-}
-.silhouette:nth-child(2):before,.silhouette:nth-child(5):before{
- width:34px;height:34px;top:-27px;left:4px;
-}
-.silhouette:nth-child(3){height:160px}
-.silhouette:nth-child(4){height:175px}
-.silhouette:nth-child(6){height:135px}
-.panel{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:17px;padding:22px;margin:18px 0;
-}
-h2{margin:0 0 10px;font-size:23px}
-h3{color:var(--pink);margin-top:25px}
-.row{
- display:flex;justify-content:space-between;
- gap:12px;align-items:center;
- padding:12px 0;border-bottom:1px solid #303a34;
- flex-wrap:wrap;
-}
-input,select{
- background:#202923;color:white;
- border:1px solid #505b54;border-radius:9px;
- padding:12px;width:100%;max-width:100%;
-}
-select{max-width:270px}
-.authgrid{
- display:grid;grid-template-columns:1fr 1fr;gap:10px;
-}
-.hidden{display:none!important}
-.notice{
- padding:13px;border-radius:10px;
- background:#202923;margin:12px 0;
-}
-.muted,.hint{color:var(--muted);line-height:1.6}
-.bad{color:#ff9aa5}
-.good{color:#9be0ae}
-.danger{
- background:#3a171d;border-color:#a83242;color:#ffb4bd;
-}
-.legal{
- font-size:12px;color:#929d95;
- line-height:1.7;margin:32px 0 20px;
- padding:17px;border-top:1px solid var(--line);
-}
-@media(max-width:700px){
- header{padding:15px}
- .header-inner{gap:13px}
- .menu-button{display:block}
- nav{
-  display:none;width:100%;padding-top:10px;
-  border-top:1px solid var(--line);
- }
- nav.open{display:flex}
- nav button{flex:1}
- main{padding:13px}
- .hero{
-  min-height:480px;padding:27px 22px;
-  align-items:flex-start;
- }
- .hero-content{max-width:100%}
- .hero h1{font-size:39px}
- .hero-description{font-size:14px;max-width:95%}
- .stage-art{
-  width:90%;height:42%;right:5%;
-  opacity:.55;gap:7px;
- }
- .silhouette{height:95px;width:26px}
- .silhouette:before{width:23px;height:23px;top:-18px}
- .silhouette:nth-child(2),.silhouette:nth-child(5){
-  height:125px;width:31px;
- }
- .silhouette:nth-child(2):before,.silhouette:nth-child(5):before{
-  width:26px;height:26px;top:-21px;left:3px;
- }
- .silhouette:nth-child(3){height:105px}
- .silhouette:nth-child(4){height:115px}
- .silhouette:nth-child(6){height:90px}
- .panel{padding:17px}
- .authgrid{grid-template-columns:1fr}
- .row select{max-width:100%;width:100%}
-}
+:root{--bg:#090b0b;--panel:#141b18;--line:#303a34;--red:#d93649;--muted:#aab5ae}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#111715;border-bottom:1px solid #333}.logo{font-size:26px;font-weight:800}.logo span{color:#e23b4b}
+header small{color:var(--muted)}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button,input,select{font:inherit}button{padding:11px 14px;border:1px solid #444;border-radius:9px;background:#202724;color:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}button.active,.primary{background:var(--red);border-color:var(--red)}
+main{max-width:960px;margin:auto;padding:18px}.panel,.hero{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin:16px 0}
+h1{font-size:36px;margin:8px 0}.red{color:#e23b4b}.muted,.hint{color:var(--muted);line-height:1.5}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #303a34;flex-wrap:wrap}
+input,select{background:#202724;color:white;border:1px solid #505b54;border-radius:8px;padding:11px;width:100%;max-width:100%}
+.authgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.person{text-align:left;min-height:58px}.person.selected{background:#421b23;border-color:var(--red)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.notice{padding:12px;border-radius:9px;background:#202724;margin:10px 0}.bad{color:#ff9aa5}.good{color:#9be0ae}
+.small{font-size:13px}.legal{font-size:12px;color:#999;line-height:1.6;margin:26px 0}
+@media(max-width:560px){h1{font-size:29px}.authgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
- <div class="header-inner">
-  <div class="logo">MyBig5<span>Vote</span></div>
-  <div class="header-right">
-   <button class="account-button" id="accountJump">Hesabım</button>
-   <button class="menu-button" id="menuToggle" aria-label="Menüyü aç">☰</button>
-  </div>
-  <nav id="mainNav">
-   <button class="active" data-tab="vote">Oylama</button>
-   <button data-tab="dream">Hayal Grubu</button>
-   <button data-tab="results">Sonuçlar</button>
-  </nav>
- </div>
+ <div class="logo">MY<span>BIG5</span>VOTE</div>
+ <small>BAĞIMSIZ HAYRAN OYLAMASI · SEASON 2</small>
+ <nav>
+  <button class="active" data-tab="vote">Oylama</button>
+  <button data-tab="dream">Hayal Grubu</button>
+  <button data-tab="results">Sonuçlar</button>
+ </nav>
 </header>
-
 <main>
  <section class="hero">
-  <div class="hero-content">
-   <div class="eyebrow">SEASON 2 · FAN VOTING</div>
-   <h1>Hayalindeki grubu <span class="pink">sen belirle!</span></h1>
-   <p class="hero-description">
-    Favori yarışmacılarını keşfet, oylamalara katıl
-    ve kendi ideal 5'li grubunu oluştur.
-   </p>
-   <div class="hero-actions">
-    <button class="primary" id="heroVote">Hemen Oy Ver</button>
-    <button class="secondary" id="howItWorks">Nasıl Çalışır?</button>
-   </div>
-   <div class="independent">✦ Bağımsız hayran topluluğu projesi</div>
-  </div>
-  <div class="stage-art" aria-hidden="true">
-   <i class="silhouette"></i>
-   <i class="silhouette"></i>
-   <i class="silhouette"></i>
-   <i class="silhouette"></i>
-   <i class="silhouette"></i>
-   <i class="silhouette"></i>
-  </div>
+  <p class="red">BIG5 SEASON 2</p><h1>Favorini seç.<br><span class="red">Oyunla destekle.</span></h1>
+  <p class="muted">E-posta adresini doğrula, beş kategoride beş farklı yarışmacıya oy ver.</p>
  </section>
 
- <section class="panel" id="accountPanel">
+ <section class="panel">
   <h2>Hesap doğrulama</h2>
   <p class="muted">Oy kullanmak için e-posta adresine gönderilen 6 haneli kodu gir.</p>
   <div class="authgrid">
@@ -253,20 +50,12 @@ select{max-width:270px}
   </div>
   <div id="authStatus" class="notice muted">Henüz giriş yapılmadı.</div>
   <button id="signOut" class="hidden">Çıkış yap</button>
-  <button id="deleteAccount" class="danger hidden">Hesabımı sil</button>
-  <p class="hint muted">Hesap silme işlemi geri alınamaz. Hesabına ait oylar ve hayal grubu da silinir.</p>
  </section>
 
  <section id="vote" class="panel">
   <h2>Oylarını kullan</h2>
   <p class="muted">Her kategoride bir yarışmacı seç. Beş seçimin de farklı olması gerekir.</p>
-  <div class="row">
-   <label for="division">Grup</label>
-   <select id="division">
-    <option value="girlband">Kadınlar</option>
-    <option value="boyband">Erkekler</option>
-   </select>
-  </div>
+  <div class="row"><label for="division">Grup</label><select id="division" style="max-width:220px"><option value="girlband">Kadınlar</option><option value="boyband">Erkekler</option></select></div>
   <div id="categoryChoices"></div>
   <div id="voteStatus" class="notice muted">Giriş yaptıktan sonra oylarını gönderebilirsin.</div>
   <button id="submitVotes" class="primary" disabled>Oylarımı gönder</button>
@@ -275,13 +64,7 @@ select{max-width:270px}
  <section id="dream" class="panel hidden">
   <h2>Hayal grubunu kur</h2>
   <p class="muted">Aynı gruptan beş farklı yarışmacı seç.</p>
-  <div class="row">
-   <label for="dreamDivision">Grup</label>
-   <select id="dreamDivision">
-    <option value="girlband">Kadınlar</option>
-    <option value="boyband">Erkekler</option>
-   </select>
-  </div>
+  <div class="row"><label for="dreamDivision">Grup</label><select id="dreamDivision" style="max-width:220px"><option value="girlband">Kadınlar</option><option value="boyband">Erkekler</option></select></div>
   <div id="dreamChoices"></div>
   <div id="dreamStatus" class="notice muted"></div>
   <button id="saveDream" class="primary" disabled>Hayal grubumu kaydet</button>
@@ -289,507 +72,137 @@ select{max-width:270px}
 
  <section id="results" class="panel hidden">
   <h2>Canlı sonuçlar</h2>
-  <div class="row">
-   <label for="resultDivision">Grup</label>
-   <select id="resultDivision">
-    <option value="girlband">Kadınlar</option>
-    <option value="boyband">Erkekler</option>
-   </select>
-  </div>
+  <div class="row"><label for="resultDivision">Grup</label><select id="resultDivision" style="max-width:220px"><option value="girlband">Kadınlar</option><option value="boyband">Erkekler</option></select></div>
   <div id="resultsContent" class="muted">Sonuçlar yükleniyor…</div>
   <button id="refreshResults">Sonuçları yenile</button>
  </section>
 
- <div class="legal">
-  <b>YASAL BİLGİLENDİRME</b><br>
-  MyBig5Vote bağımsız bir hayran oylama platformudur. BIG5 veya yapımcılarıyla resmî bağlantısı, ortaklığı ya da sponsorluğu bulunmamaktadır. Yarışmacı isimleri ve ilgili içeriklerin hakları sahiplerine aittir.
- </div>
+ <div class="legal"><b>YASAL BİLGİLENDİRME</b><br>MyBig5Vote bağımsız bir hayran oylama platformudur. BIG5 veya yapımcılarıyla resmî bağlantısı, ortaklığı ya da sponsorluğu bulunmamaktadır. Yarışmacı isimleri ve ilgili içeriklerin hakları sahiplerine aittir.</div>
 </main>
-
 <script>
 (() => {
 'use strict';
-
 const SUPABASE_URL = 'https://zgyxndafmqqvhbiejynz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_fes8xN3OvZZGw3bs5prjVg_F-94rPc1';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 const categories = ['Main Dancer','Main Vocal','Lead Vocal','Visual','All-Rounder'];
 const roles = ['Main Vocal','Lead Vocal','Sub Vocal 1','Sub Vocal 2','Main Dancer'];
-
 const roster = {
- girlband:[
-  'Daria Türker','Yağmur Aydın','Ezgi Güçlü','Zeynep Taşbaşı',
-  'Ece Nur Bağış','Belinay Çebi','Fatime Kıtay','Naz Lal Ceyhan',
-  'Cybelle Sude Güçlüer','Beril Turhanlar','Ecem Eser',
-  'Lara Louise Wellington','Ayşe Ayin'
- ],
- boyband:[
-  'Kıvanç Öztürk','Poyraz Mert','Ömür Özkapıcı','Efe Adabaş',
-  'Demir Demircioğlu','Taha Yıldız','Ömer Uygur','Harun Gülbahar',
-  'Berkay Kendigül','Yiğit Güney','Ömer Faruk Kabak','Arda Özal',
-  'Emir Kolçe','Arda Çatak','Baran Güven'
- ]
+ girlband:['Daria Türker','Yağmur Aydın','Ezgi Güçlü','Zeynep Taşbaşı','Ece Nur Bağış','Belinay Çebi','Fatime Kıtay','Naz Lal Ceyhan','Cybelle Sude Güçlüer','Beril Turhanlar','Ecem Eser','Lara Louise Wellington','Ayşe Ayin','Tuğçe Oral','Rüya Ödül'],
+ boyband:['Kıvanç Öztürk','Poyraz Mert','Ömür Özkapıcı','Efe Adabaş','Demir Demircioğlu','Taha Yıldız','Ömer Uygur','Harun Gülbahar','Berkay Kendigül','Yiğit Güney','Ömer Faruk Kabak','Arda Özal','Emir Kolçe','Arda Çatak','Baran Güven']
 };
-
 const $ = id => document.getElementById(id);
-let session = null;
-let picks = {};
-let dream = {};
-
-const msg = (id,text,kind='muted') => {
- $(id).textContent=text;
- $(id).className='notice '+kind;
-};
-
-const esc = s => String(s).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-
-function updateAccountButtons(){
- const loggedIn=!!session;
- $('signOut').classList.toggle('hidden',!loggedIn);
- $('deleteAccount').classList.toggle('hidden',!loggedIn);
-}
-
+let session = null, picks = {}, dream = {};
+const msg = (id,text,kind='muted') => { $(id).textContent=text; $(id).className='notice '+kind; };
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderVote(){
  const div=$('division').value;
- $('categoryChoices').innerHTML=categories.map(c=>
-  `<div class="row"><b>${esc(c)}</b><select data-cat="${esc(c)}">
-   <option value="">Yarışmacı seç</option>
-   ${roster[div].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}
-  </select></div>`
- ).join('');
- document.querySelectorAll('[data-cat]').forEach(s=>{
-  s.value=picks[s.dataset.cat]||'';
- });
+ $('categoryChoices').innerHTML=categories.map(c=>`<div class="row"><b>${esc(c)}</b><select data-cat="${esc(c)}"><option value="">Yarışmacı seç</option>${roster[div].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>`).join('');
+ document.querySelectorAll('[data-cat]').forEach(s=>s.value=picks[s.dataset.cat]||'');
  validateVote();
 }
-
 function validateVote(){
  const vals=Object.values(picks).filter(Boolean);
  const valid=categories.every(c=>picks[c]) && new Set(vals).size===5;
  $('submitVotes').disabled=!session||!valid;
 }
-
 function renderDream(){
  const div=$('dreamDivision').value;
- $('dreamChoices').innerHTML=roles.map(r=>
-  `<div class="row"><b>${esc(r)}</b><select data-role="${esc(r)}">
-   <option value="">Yarışmacı seç</option>
-   ${roster[div].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}
-  </select></div>`
- ).join('');
- document.querySelectorAll('[data-role]').forEach(s=>{
-  s.value=dream[s.dataset.role]||'';
- });
+ $('dreamChoices').innerHTML=roles.map(r=>`<div class="row"><b>${esc(r)}</b><select data-role="${esc(r)}"><option value="">Yarışmacı seç</option>${roster[div].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>`).join('');
+ document.querySelectorAll('[data-role]').forEach(s=>s.value=dream[s.dataset.role]||'');
  validateDream();
 }
-
 function validateDream(){
  const vals=Object.values(dream).filter(Boolean);
  const valid=roles.every(r=>dream[r])&&new Set(vals).size===5;
  $('saveDream').disabled=!session||!valid;
 }
-
 async function refreshSession(){
  const {data,error}=await sb.auth.getSession();
  if(error) msg('authStatus',error.message,'bad');
  session=data.session;
-
  if(session){
   $('authStatus').textContent='Giriş yapıldı: '+(session.user.email||'doğrulanmış hesap');
-  $('authStatus').className='notice good';
- }else{
+  $('authStatus').className='notice good'; $('signOut').classList.remove('hidden');
+ } else {
   $('authStatus').textContent='Henüz giriş yapılmadı.';
-  $('authStatus').className='notice muted';
+  $('authStatus').className='notice muted'; $('signOut').classList.add('hidden');
  }
- updateAccountButtons();
- validateVote();
- validateDream();
+ validateVote(); validateDream();
 }
-
-/* E-posta başına kalıcı 60 saniyelik bekleme */
-const EMAIL_COOLDOWN_SECONDS = 60;
-const EMAIL_COOLDOWN_KEY = 'mybig5vote_email_cooldown_';
-let emailCooldownTimer = null;
-let emailCooldownUntil = 0;
-let activeCooldownEmail = '';
-
-function getCooldownKey(email) {
-  return EMAIL_COOLDOWN_KEY + email.trim().toLowerCase();
-}
-
-function startEmailCooldown(email) {
-  activeCooldownEmail = email.trim().toLowerCase();
-  emailCooldownUntil = Date.now() + EMAIL_COOLDOWN_SECONDS * 1000;
-
-  try {
-    localStorage.setItem(
-      getCooldownKey(activeCooldownEmail),
-      String(emailCooldownUntil)
-    );
-  } catch (_) {}
-
-  $('sendCode').disabled = true;
-  clearInterval(emailCooldownTimer);
-
-  const update = () => {
-    const left = Math.max(
-      0,
-      Math.ceil((emailCooldownUntil - Date.now()) / 1000)
-    );
-
-    if (left > 0) {
-      $('sendCode').textContent = `Tekrar gönder (${left} sn)`;
-    } else {
-      clearInterval(emailCooldownTimer);
-      $('sendCode').disabled = false;
-      $('sendCode').textContent = 'Kod gönder';
-
-      try {
-        localStorage.removeItem(getCooldownKey(activeCooldownEmail));
-      } catch (_) {}
-
-      emailCooldownUntil = 0;
-    }
-  };
-
-  update();
-  emailCooldownTimer = setInterval(update, 1000);
-}
-
-$('email').addEventListener('input', () => {
-  const email = $('email').value.trim().toLowerCase();
-  clearInterval(emailCooldownTimer);
-
-  if (!email) {
-    emailCooldownUntil = 0;
-    $('sendCode').disabled = false;
-    $('sendCode').textContent = 'Kod gönder';
-    return;
-  }
-
-  let saved = 0;
-  try {
-    saved = Number(localStorage.getItem(getCooldownKey(email)) || 0);
-  } catch (_) {}
-
-  if (saved > Date.now()) {
-    activeCooldownEmail = email;
-    emailCooldownUntil = saved;
-    $('sendCode').disabled = true;
-
-    const update = () => {
-      const left = Math.max(0, Math.ceil((saved - Date.now()) / 1000));
-      if (left > 0) {
-        $('sendCode').textContent = `Tekrar gönder (${left} sn)`;
-      } else {
-        clearInterval(emailCooldownTimer);
-        $('sendCode').disabled = false;
-        $('sendCode').textContent = 'Kod gönder';
-        emailCooldownUntil = 0;
-        try {
-          localStorage.removeItem(getCooldownKey(email));
-        } catch (_) {}
-      }
-    };
-
-    update();
-    emailCooldownTimer = setInterval(update, 1000);
-  } else {
-    emailCooldownUntil = 0;
-    $('sendCode').disabled = false;
-    $('sendCode').textContent = 'Kod gönder';
-  }
-});
-
-$('sendCode').onclick = async () => {
-  const email = $('email').value.trim();
-
-  if (!email) {
-    msg('authStatus', 'Önce e-posta adresini yaz.', 'bad');
-    return;
-  }
-
-  let saved = 0;
-  try {
-    saved = Number(localStorage.getItem(getCooldownKey(email)) || 0);
-  } catch (_) {}
-
-  if (saved > Date.now()) {
-    startEmailCooldown(email);
-    return;
-  }
-
-  startEmailCooldown(email);
-  $('sendCode').textContent = 'Gönderiliyor…';
-
-  const { error } = await sb.auth.signInWithOtp({
-    email,
-    options: { shouldCreateUser: true }
-  });
-
-  if (error) {
-    msg('authStatus', 'Kod gönderilemedi: ' + error.message, 'bad');
-  } else {
-    msg(
-      'authStatus',
-      'E-posta gönderim isteği alındı. Gelen 6 haneli kodu gir. Spam klasörünü de kontrol et.',
-      'good'
-    );
-  }
-};
-
-$('verifyCode').onclick=async()=>{
+$('sendCode').onclick=async()=>{
  const email=$('email').value.trim();
- const token=$('otp').value.trim();
-
- if(!email||!/^\d{6}$/.test(token)){
-  msg('authStatus','E-posta ve 6 haneli kod gerekli.','bad');
-  return;
- }
-
- const {data,error}=await sb.auth.verifyOtp({
-  email,token,type:'email'
- });
-
- if(error){
-  msg('authStatus','Kod doğrulanamadı: '+error.message,'bad');
- }else{
-  session=data.session;
-  await refreshSession();
-  msg('authStatus','E-posta doğrulandı, giriş yapıldı.','good');
- }
+ if(!email){msg('authStatus','Önce e-posta adresini yaz.','bad');return;}
+ $('sendCode').disabled=true;
+ const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+ $('sendCode').disabled=false;
+ if(error) msg('authStatus','Kod gönderilemedi: '+error.message,'bad');
+ else msg('authStatus','E-posta gönderildi. Gelen 6 haneli kodu aşağıya yaz. Spam klasörünü de kontrol et.','good');
 };
-
-$('signOut').onclick=async()=>{
- await sb.auth.signOut();
- await refreshSession();
+$('verifyCode').onclick=async()=>{
+ const email=$('email').value.trim(), token=$('otp').value.trim();
+ if(!email||!/^\d{6}$/.test(token)){msg('authStatus','E-posta ve 6 haneli kod gerekli.','bad');return;}
+ const {data,error}=await sb.auth.verifyOtp({email,token,type:'email'});
+ if(error) msg('authStatus','Kod doğrulanamadı: '+error.message,'bad');
+ else {session=data.session; await refreshSession(); msg('authStatus','E-posta doğrulandı, giriş yapıldı.','good');}
 };
-
-/* Hesap ve hesaba ait verileri sil */
-$('deleteAccount').onclick=async()=>{
- if(!session){
-  msg('authStatus','Hesabı silmek için önce giriş yapmalısın.','bad');
-  return;
- }
-
- const confirmation=prompt(
-  'Hesabını ve bu hesaba ait oyları silmek için SİL yaz.'
- );
-
- if(confirmation!=='SİL')return;
-
- const approved=confirm(
-  'Bu işlem geri alınamaz. Hesabın, oyların ve hayal grubun silinecek. Emin misin?'
- );
-
- if(!approved)return;
-
- const button=$('deleteAccount');
- button.disabled=true;
- button.textContent='Hesap siliniyor…';
-
- try{
-  const {data,error}=await sb.functions.invoke('delete-account',{
-   body:{confirmation:'SİL'}
-  });
-
-  if(error||!data?.success){
-   const detail=data?.error||error?.message||'Bilinmeyen hata';
-   msg('authStatus','Hesap silinemedi: '+detail,'bad');
-   button.disabled=false;
-   button.textContent='Hesabımı sil';
-   return;
-  }
-
-  await sb.auth.signOut();
-  session=null;
-  updateAccountButtons();
-  alert('Hesabın ve hesabına ait veriler silindi.');
-  location.reload();
-
- }catch(error){
-  msg('authStatus','Silme işlemi sırasında hata oluştu: '+error.message,'bad');
-  button.disabled=false;
-  button.textContent='Hesabımı sil';
- }
-};
-
-$('division').onchange=()=>{
- picks={};
- renderVote();
-};
-
+$('signOut').onclick=async()=>{await sb.auth.signOut();await refreshSession();};
+$('division').onchange=()=>{picks={};renderVote();};
 $('categoryChoices').onchange=e=>{
  if(!e.target.dataset.cat)return;
-
- const c=e.target.dataset.cat;
- const n=e.target.value;
-
- if(n&&Object.entries(picks).some(([k,v])=>k!==c&&v===n)){
-  msg('voteStatus','Her kategoride farklı bir yarışmacı seçmelisin.','bad');
-  e.target.value='';
-  return;
- }
-
- picks[c]=n;
- validateVote();
- msg('voteStatus',`${Object.values(picks).filter(Boolean).length}/5 kategori seçildi.`);
+ const c=e.target.dataset.cat, n=e.target.value;
+ if(n&&Object.entries(picks).some(([k,v])=>k!==c&&v===n)){msg('voteStatus','Her kategoride farklı bir yarışmacı seçmelisin.','bad');e.target.value='';return;}
+ picks[c]=n; validateVote(); msg('voteStatus',`${Object.values(picks).filter(Boolean).length}/5 kategori seçildi.`);
 };
-
 $('submitVotes').onclick=async()=>{
- if(!session){
-  msg('voteStatus','Önce e-posta doğrulaması yap.','bad');
-  return;
- }
-
+ if(!session){msg('voteStatus','Önce e-posta doğrulaması yap.','bad');return;}
  const div=$('division').value;
- const payload=categories.map(category=>({
-  division:div,
-  category,
-  contestant_name:picks[category]
- }));
-
+ const payload=categories.map(category=>({division:div,category,contestant_name:picks[category]}));
  $('submitVotes').disabled=true;
- $('submitVotes').textContent='Oylar gönderiliyor…';
-
- const {data,error}=await sb.rpc('submit_big5_vote_v2',{
-  p_votes:payload
- });
-
- $('submitVotes').textContent='Oylarımı gönder';
-
- if(error){
-  msg('voteStatus','Oy kaydedilemedi: '+error.message,'bad');
-  validateVote();
- }else{
-  msg('voteStatus','Oyların başarıyla kaydedildi. Bu hesapla tekrar oy kullanılamaz.','good');
-  picks={};
-  renderVote();
- }
+ const {data,error}=await sb.rpc('submit_big5_vote_v2',{p_votes:payload});
+ if(error) msg('voteStatus','Oy kaydedilemedi: '+error.message,'bad');
+ else {msg('voteStatus','Oyların başarıyla kaydedildi. Bu hesapla tekrar oy kullanılamaz.','good');picks={};renderVote();}
 };
-
-$('dreamDivision').onchange=()=>{
- dream={};
- renderDream();
-};
-
+$('dreamDivision').onchange=()=>{dream={};renderDream();};
 $('dreamChoices').onchange=e=>{
  if(!e.target.dataset.role)return;
-
- const r=e.target.dataset.role;
- const n=e.target.value;
-
- if(n&&Object.entries(dream).some(([k,v])=>k!==r&&v===n)){
-  msg('dreamStatus','Her role farklı bir yarışmacı seçmelisin.','bad');
-  e.target.value='';
-  return;
- }
-
- dream[r]=n;
- validateDream();
+ const r=e.target.dataset.role,n=e.target.value;
+ if(n&&Object.entries(dream).some(([k,v])=>k!==r&&v===n)){msg('dreamStatus','Her role farklı bir yarışmacı seçmelisin.','bad');e.target.value='';return;}
+ dream[r]=n;validateDream();
 };
-
 $('saveDream').onclick=async()=>{
- if(!session){
-  msg('dreamStatus','Önce e-posta doğrulaması yap.','bad');
-  return;
- }
-
- const {error}=await sb.rpc('save_big5_dream_group_v2',{
-  p_division:$('dreamDivision').value,
-  p_members:dream
- });
-
- if(error){
-  msg('dreamStatus','Kaydedilemedi: '+error.message,'bad');
- }else{
-  msg('dreamStatus','Hayal grubun kaydedildi.','good');
- }
+ if(!session){msg('dreamStatus','Önce e-posta doğrulaması yap.','bad');return;}
+ const {error}=await sb.rpc('save_big5_dream_group_v2',{p_division:$('dreamDivision').value,p_members:dream});
+ if(error) msg('dreamStatus','Kaydedilemedi: '+error.message,'bad');
+ else msg('dreamStatus','Hayal grubun kaydedildi.','good');
 };
-
 async function loadResults(){
- const {data,error}=await sb.from('public_vote_results_v2')
-  .select('*')
-  .eq('division',$('resultDivision').value)
-  .order('category')
-  .order('vote_count',{ascending:false});
-
- if(error){
-  $('resultsContent').textContent='Sonuçlar yüklenemedi: '+error.message;
-  return;
- }
-
- if(!data||!data.length){
-  $('resultsContent').textContent='Henüz sonuç bulunmuyor.';
-  return;
- }
-
+ const {data,error}=await sb.from('public_vote_results_v2').select('*').eq('division',$('resultDivision').value).order('category').order('vote_count',{ascending:false});
+ if(error){$('resultsContent').textContent='Sonuçlar yüklenemedi: '+error.message;return;}
+ if(!data||!data.length){$('resultsContent').textContent='Henüz sonuç bulunmuyor.';return;}
  $('resultsContent').innerHTML=categories.map(c=>{
   const rows=data.filter(x=>x.category===c);
-  return `<h3>${esc(c)}</h3>`+
-   (rows.length?rows.map(x=>
-    `<div class="row"><span>${esc(x.contestant_name)}</span>
-    <b>${Number(x.vote_count)} oy · %${Number(x.percentage).toFixed(2)}</b></div>`
-   ).join(''):'<p class="muted">Henüz oy yok.</p>');
+  return `<h3>${esc(c)}</h3>`+(rows.length?rows.map(x=>`<div class="row"><span>${esc(x.contestant_name)}</span><b>${Number(x.vote_count)} oy · %${Number(x.percentage).toFixed(2)}</b></div>`).join(''):'<p class="muted">Henüz oy yok.</p>');
  }).join('');
 }
-
-$('refreshResults').onclick=loadResults;
-$('resultDivision').onchange=loadResults;
-
-document.querySelectorAll('[data-tab]').forEach(b=>{
- b.onclick=()=>{
-  document.querySelectorAll('[data-tab]').forEach(x=>{
-   x.classList.toggle('active',x===b);
-  });
-  ['vote','dream','results'].forEach(id=>{
-   $(id).classList.toggle('hidden',id!==b.dataset.tab);
-  });
-  $('mainNav').classList.remove('open');
-  if(b.dataset.tab==='results')loadResults();
- };
+$('refreshResults').onclick=loadResults;$('resultDivision').onchange=loadResults;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+ ['vote','dream','results'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));
+ if(b.dataset.tab==='results')loadResults();
 });
-
-/* Yeni ana sayfa butonları ve mobil menü */
-$('menuToggle').onclick=()=>{
- $('mainNav').classList.toggle('open');
-};
-
-$('accountJump').onclick=()=>{
- $('accountPanel').scrollIntoView({behavior:'smooth',block:'start'});
- $('mainNav').classList.remove('open');
-};
-
-$('heroVote').onclick=()=>{
- document.querySelector('[data-tab="vote"]').click();
- $('vote').scrollIntoView({behavior:'smooth',block:'start'});
-};
-
-$('howItWorks').onclick=()=>{
- $('accountPanel').scrollIntoView({behavior:'smooth',block:'start'});
-};
-
 sb.auth.onAuthStateChange((_event,s)=>{
  session=s;
  if(session){
   $('authStatus').textContent='Giriş yapıldı: '+(session.user.email||'doğrulanmış hesap');
-  $('authStatus').className='notice good';
- }else{
+  $('authStatus').className='notice good'; $('signOut').classList.remove('hidden');
+ } else {
   $('authStatus').textContent='Henüz giriş yapılmadı.';
-  $('authStatus').className='notice muted';
+  $('authStatus').className='notice muted'; $('signOut').classList.add('hidden');
  }
- updateAccountButtons();
- validateVote();
- validateDream();
+ validateVote(); validateDream();
 });
-
-renderVote();
-renderDream();
-refreshSession();
-loadResults();
+renderVote();renderDream();refreshSession();loadResults();
 })();
 </script>
 </body>
