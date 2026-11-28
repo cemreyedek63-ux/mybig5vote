@@ -2,39 +2,205 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a0b">
 <title>MyBig5Vote · Season 2</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#101416;--surface:#1b2226;--card:#252d32;--line:#39444a;--text:#f5f6f7;--muted:#aeb9bf;--red:#c85b68;--pink:#c17d9c;--blue:#6499c0;--green:#79ad8b;--gold:#d8bd83}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(193,125,156,.13),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(100,153,192,.12),transparent 32%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.55}
-header{position:relative;padding:24px max(20px,calc((100% - 1040px)/2)) 18px;background:rgba(16,20,22,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.logo{font-size:29px;font-weight:900;letter-spacing:1.8px}.logo span{color:var(--pink)}header small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:3px}
-nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}button,input,select{font:inherit}button{padding:12px 17px;border:1px solid var(--line);border-radius:12px;background:#222b30;color:var(--text);cursor:pointer;transition:transform .18s,border-color .18s,background .18s}button:hover{border-color:#84949d;transform:translateY(-1px)}button:disabled{opacity:.42;cursor:not-allowed;transform:none}button.active,.primary{background:linear-gradient(135deg,#b85e76,#96566d);border-color:#c17d9c;color:#fff;font-weight:700}
-main{max-width:1040px;margin:auto;padding:24px 20px 40px}.panel,.hero{background:linear-gradient(145deg,rgba(37,45,50,.97),rgba(27,34,38,.97));border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin:18px 0;box-shadow:0 16px 42px rgba(0,0,0,.18)}.hero{padding:clamp(26px,5vw,48px);background:linear-gradient(115deg,rgba(193,125,156,.17),transparent 52%),linear-gradient(300deg,rgba(100,153,192,.14),transparent 55%),#1b2226}.hero>p:first-child{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0 14px}.red{color:var(--pink)}h2{font-size:22px;letter-spacing:-.4px;margin:0 0 8px}h3{color:#e6c0d0;margin:22px 0 8px}.muted,.hint{color:var(--muted);line-height:1.65}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(174,185,191,.14);flex-wrap:wrap}.row:last-child{border-bottom:0}input,select{background:#151c20;color:var(--text);border:1px solid #46535a;border-radius:11px;padding:13px;width:100%;max-width:100%;outline:none}input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(193,125,156,.13)}.authgrid{display:grid;grid-template-columns:1fr auto;gap:11px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:11px}.person{text-align:left;min-height:62px;border-radius:13px;background:#20292e;border-color:#3b484f;padding:14px}.person.selected{background:rgba(193,125,156,.2);border-color:var(--pink);box-shadow:inset 0 0 0 1px rgba(193,125,156,.22)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.notice{padding:13px 15px;border-radius:12px;background:#182126;border:1px solid var(--line);margin:12px 0}.bad{color:#ff9eaa}.good{color:#9ed5ae}.small{font-size:13px}.legal{font-size:12px;color:#89969d;line-height:1.7;margin:30px 0 8px;padding:18px;border-top:1px solid var(--line)}
-#submitVotes,#saveDream{width:100%;margin-top:12px;padding:15px}#refreshResults{margin-top:15px}.panel>p{margin-top:4px}.panel .row label{color:#dce2e5;font-weight:600}
-@media(max-width:600px){header{padding:18px 16px 15px}.logo{font-size:25px}main{padding:14px 13px 28px}.panel,.hero{border-radius:16px;margin:13px 0;padding:18px}.authgrid{grid-template-columns:1fr}.authgrid button{width:100%}nav button{flex:1;padding:11px 9px;font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.person{padding:12px 10px;font-size:14px;min-height:58px}h2{font-size:20px}}
+:root{color-scheme:dark;--bg:#080a0b;--surface:#101516;--surface2:#151b1d;--line:#293235;--text:#f4f5f5;--muted:#929c9d;--pink:#e84b70;--pink2:#f17c9b;--blue:#75b9e8;--green:#79bda3;--gold:#c8a87b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.55}
+button,input,select{font:inherit}
+button{cursor:pointer;color:var(--text);border:1px solid var(--line);background:#171e20;border-radius:13px;padding:13px 18px;transition:.2s}
+button:hover{border-color:#718080;transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:var(--pink);border-color:var(--pink);font-weight:750}
+.primary:hover{background:#f05b7d;border-color:#f05b7d}
+.hidden{display:none!important}
+.site-header{height:92px;position:sticky;top:0;z-index:50;background:rgba(8,10,11,.94);backdrop-filter:blur(18px);border-bottom:1px solid #222a2c}
+.header-inner{max-width:1240px;height:100%;margin:auto;padding:0 34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:29px;font-weight:850;letter-spacing:-1.3px;white-space:nowrap}
+.brand .spark{font-size:23px;margin-right:12px}
+.brand .vote-word{color:var(--pink)}
+.header-actions{display:flex;align-items:center;gap:20px}
+.account-btn{background:var(--green);border:0;color:#092019;border-radius:40px;padding:15px 30px;font-size:17px}
+.menu-btn{font-size:30px;background:transparent;border:0;padding:5px 8px}
+.menu-panel{position:absolute;right:max(20px,calc((100% - 1170px)/2));top:80px;width:230px;padding:10px;background:#141a1c;border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 50px #0009}
+.menu-panel a{display:block;color:#e8eeee;text-decoration:none;padding:12px 14px;border-radius:10px}
+.menu-panel a:hover{background:#222b2e}
+main{max-width:1240px;margin:auto;padding:0 34px 70px}
+.hero{min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:38px;padding:65px 10px 55px}
+.eyebrow{color:var(--green);font-size:14px;font-weight:800;letter-spacing:4px;text-transform:uppercase}
+.eyebrow:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pink);margin-right:18px;box-shadow:0 0 22px #e84b7066}
+.hero h1{font-size:clamp(48px,7vw,88px);line-height:1.02;letter-spacing:-4px;margin:25px 0}
+.hero h1 span{display:block;color:var(--pink)}
+.hero-copy{font-size:clamp(17px,2vw,23px);color:#aab2b2;max-width:620px;line-height:1.7}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin:34px 0}
+.hero-actions button{border-radius:50px;padding:18px 30px;font-size:18px}
+.secondary{background:transparent;border-color:#4a5051}
+.project-note{color:#a7b1ad;margin-top:38px;display:flex;align-items:center;gap:14px}
+.project-note:before{content:"";width:13px;height:13px;border-radius:50%;background:var(--green);box-shadow:0 0 20px #79bda366}
+.silhouette-wrap{border:1px solid #704052;border-radius:34px;overflow:hidden;background:linear-gradient(130deg,#242628,#0d1011);box-shadow:0 25px 70px #0008}
+.silhouette-wrap svg{display:block;width:100%;height:auto}
+.section{padding:66px 0;border-top:1px solid #20282a}
+.section-kicker{color:var(--green);font-size:13px;font-weight:850;letter-spacing:3px;text-transform:uppercase}
+.section-title{font-size:clamp(32px,4.5vw,54px);letter-spacing:-2px;margin:8px 0 12px}
+.section-desc{color:var(--muted);max-width:720px;margin:0 0 30px;font-size:17px}
+.panel{background:linear-gradient(145deg,#111819,#0d1213);border:1px solid #293436;border-radius:24px;padding:clamp(18px,3vw,30px);margin:20px 0;box-shadow:0 20px 55px #0003}
+.panel h2{font-size:25px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.authgrid{display:grid;grid-template-columns:1fr auto;gap:12px}
+.authgrid input:nth-of-type(2){grid-column:1}
+.authgrid button:nth-of-type(2){grid-column:2;grid-row:2}
+input,select{width:100%;padding:15px 16px;background:#0b1011;color:var(--text);border:1px solid #343e40;border-radius:13px;outline:none}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #79bda31c}
+.notice{padding:13px 16px;border-radius:12px;background:#151e20;border:1px solid #303b3d;margin:14px 0}
+.bad{color:#ff9eae}
+.good{color:#8ed5b4}
+.division-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.division-card{border:1px solid var(--pink);border-radius:25px;padding:22px;background:#101617;min-width:0}
+.division-card.boy{border-color:#285a79}
+.division-heading{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;color:var(--pink);padding-bottom:17px;border-bottom:1px solid #2d383a}
+.division-card.boy .division-heading{color:var(--blue)}
+.division-heading .symbol{font-size:24px}
+.field-label{display:block;color:#a7b1b2;font-weight:700;margin:19px 0 9px}
+.selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.selection-grid .full{grid-column:1/-1}
+.choice-box{background:#151d1f;border:1px solid #303b3d;border-radius:17px;padding:18px}
+.choice-box label{display:block;color:#aab4b4;margin-bottom:10px}
+.person-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.person{width:100%;text-align:left;min-height:55px;padding:12px;border-radius:12px;background:#182022;border:1px solid #303b3d;font-size:14px}
+.person.selected{border:1px solid var(--pink);background:#291820;box-shadow:inset 0 0 0 1px #e84b7040}
+.vote-toolbar{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.vote-toolbar select{max-width:230px}
+.role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.role-card{padding:19px;border:1px solid #34403e;border-radius:18px;background:#121919}
+.role-card label{display:block;color:#aab4b4;margin-bottom:10px}
+.role-card select{margin-bottom:12px}
+.role-card .person-grid{grid-template-columns:1fr}
+.full-width{grid-column:1/-1}
+.wide-btn{width:100%;margin-top:18px;padding:17px;border-radius:40px;font-size:17px}
+.stats-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:25px 30px;border:1px solid #477764;background:linear-gradient(110deg,#14201d,#101719);border-radius:25px}
+.stats-toggle strong{display:block;color:var(--green);font-size:13px;letter-spacing:4px}
+.stats-toggle span{font-size:22px;font-weight:700}
+.stats-toggle .minus{color:var(--green);font-size:30px}
+.stats-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:25px}
+.stats-card{border:1px solid var(--pink);border-radius:24px;padding:20px;background:#101617;min-width:0}
+.stats-card.boy{border-color:#285a79}
+.stats-card h3{color:var(--pink);margin:0 0 16px;font-size:20px}
+.stats-card.boy h3{color:var(--blue)}
+.stat-category{margin:20px 0 10px;color:#aab4b4;font-weight:750}
+.stat-row{display:grid;grid-template-columns:35px 1fr auto;gap:9px;align-items:center;background:#171f21;border:1px solid #293436;border-radius:15px;padding:13px;margin:9px 0}
+.stat-rank{font-weight:800;color:var(--pink)}
+.boy .stat-rank{color:var(--blue)}
+.stat-name{font-weight:650;overflow-wrap:anywhere}
+.stat-value{text-align:right;font-size:13px;color:#cbd2d2;white-space:nowrap}
+.stat-value b{display:block;font-size:15px;color:#fff}
+.legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.legal-card{border:1px solid #293436;border-radius:18px;padding:20px;background:#0e1314}
+.legal-card h3{font-size:17px;margin:0 0 10px}
+.legal-card p{font-size:14px;color:#8f999a;margin:0;line-height:1.7}
+.contact-link{display:inline-block;color:var(--green);text-decoration:none;margin:25px 0}
+.site-footer{border-top:1px solid #283133;padding:35px 0 10px;display:flex;justify-content:space-between;gap:20px;align-items:center;color:#899394}
+.site-footer .brand{font-size:22px}
+.site-footer a{color:var(--green);text-decoration:none}
+.small{font-size:13px}
+@media(max-width:760px){
+ .header-inner{padding:0 18px}
+ .site-header{height:78px}
+ .brand{font-size:23px}
+ .brand .spark{margin-right:6px}
+ .account-btn{padding:12px 19px;font-size:15px}
+ .header-actions{gap:10px}
+ .menu-panel{top:70px;right:12px}
+ main{padding:0 18px 45px}
+ .hero{min-height:auto;grid-template-columns:1fr;gap:30px;padding:65px 0 45px}
+ .hero h1{letter-spacing:-2px}
+ .silhouette-wrap{max-width:650px}
+ .section{padding:48px 0}
+ .division-grid,.stats-columns{grid-template-columns:1fr}
+ .selection-grid,.role-grid{grid-template-columns:1fr}
+ .legal-grid{grid-template-columns:1fr}
+ .authgrid{grid-template-columns:1fr}
+ .authgrid input:nth-of-type(2),.authgrid button:nth-of-type(2){grid-column:auto;grid-row:auto}
+ .site-footer{align-items:flex-start;flex-direction:column}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .hero{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:62px}
+ .division-grid,.stats-columns{gap:14px}
+ .person-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">MY<span>BIG5</span>VOTE</div>
- <small>BAĞIMSIZ HAYRAN OYLAMASI · SEASON 2</small>
- <nav>
-  <button class="active" data-tab="vote">Oylama</button>
-  <button data-tab="dream">Hayal Grubu</button>
-  <button data-tab="results">Sonuçlar</button>
- </nav>
+<header class="site-header">
+ <div class="header-inner">
+  <a href="#home" class="brand" style="text-decoration:none;color:inherit"><span class="spark">✦</span>MyBig5<span class="vote-word">Vote</span></a>
+  <div class="header-actions">
+   <button class="account-btn" id="accountButton">Hesabım</button>
+   <button class="menu-btn" id="menuButton" aria-label="Menüyü aç">☰</button>
+  </div>
+  <div class="menu-panel hidden" id="menuPanel">
+   <a href="#voteSection">Hemen oy ver</a>
+   <a href="#dreamSection">Hayal grubunu oluştur</a>
+   <a href="#resultsSection">İstatistikler</a>
+   <a href="#aboutSection">Hakkımızda</a>
+  </div>
+ </div>
 </header>
 <main>
- <section class="hero">
-  <p class="red">BIG5 SEASON 2</p><h1>Favorini seç.<br><span class="red">Oyunla destekle.</span></h1>
-  <p class="muted">E-posta adresini doğrula, beş kategoride beş farklı yarışmacıya oy ver.</p>
- </section>
+<section class="hero" id="home">
+ <div>
+  <div class="eyebrow">Season 2 · Fan Voting</div>
+  <h1>Hayalindeki grubu <span>sen belirle!</span></h1>
+  <p class="hero-copy">Favori yarışmacılarını keşfet, oylamalara katıl ve kendi ideal 5’li grubunu oluştur.</p>
+  <div class="hero-actions">
+   <button class="primary" id="heroVote">✦ Hemen Oy Ver</button>
+   <button class="secondary" id="howButton">Nasıl Çalışır?</button>
+  </div>
+  <div class="project-note">Bağımsız hayran topluluğu projesi</div>
+ </div>
+ <div class="silhouette-wrap" aria-label="Kadın ve erkek yarışmacı silüetleri">
+  <svg viewBox="0 0 900 330" role="img" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="back" x2="0" y2="1"><stop stop-color="#777"/><stop offset="1" stop-color="#17191a"/></linearGradient>
+    <linearGradient id="light"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   </defs>
+   <rect width="900" height="330" fill="url(#back)"/>
+   <path d="M0 265H900" stroke="#bbb" stroke-opacity=".4"/>
+   <g fill="#050606">
+    <g transform="translate(35 0)"><circle cx="48" cy="86" r="21"/><path d="M25 111Q48 96 72 112L85 224 72 224 79 300H55L48 229 39 300H16L27 224 13 224Z"/><path d="M28 125L4 210 17 216 43 157M67 125L94 199 81 205 56 158"/></g>
+    <g transform="translate(145 8)"><circle cx="48" cy="78" r="20"/><path d="M27 101Q48 91 69 102L82 195 68 221 79 300H53L47 228 38 300H13L27 216 15 194Z"/><path d="M28 117L5 199 17 205 43 151M67 117L91 196 78 202 56 151"/></g>
+    <g transform="translate(255 0)"><circle cx="48" cy="86" r="21"/><path d="M24 110Q48 96 72 111L82 220 68 220 78 300H53L47 226 37 300H13L27 220 13 220Z"/></g>
+    <g transform="translate(365 7)"><circle cx="48" cy="80" r="20"/><path d="M25 105Q48 92 70 106L84 222 70 222 78 300H53L47 227 37 300H13L27 220 12 220Z"/></g>
+    <g transform="translate(465 0)"><circle cx="48" cy="88" r="21"/><path d="M26 111Q48 98 70 111L84 221 68 221 78 300H53L47 228 37 300H13L27 220 12 220Z"/></g>
+    <g transform="translate(590 0)"><circle cx="48" cy="85" r="21"/><path d="M24 109Q48 95 72 110L84 220 70 220 80 300H54L47 226 37 300H12L27 220 12 220Z"/></g>
+    <g transform="translate(700 4)"><circle cx="48" cy="80" r="21"/><path d="M24 104Q48 91 72 105L85 220 70 220 80 300H54L47 228 37 300H12L27 220 12 220Z"/></g>
+    <g transform="translate(805 0)"><circle cx="48" cy="87" r="21"/><path d="M24 111Q48 97 72 111L85 220 70 220 80 300H54L47 228 37 300H12L27 220 12 220Z"/></g>
+   </g>
+   <rect x="445" width="10" height="330" fill="url(#light)" opacity=".85"/>
+  </svg>
+ </div>
+</section>
 
- <section class="panel">
-  <h2>Hesap doğrulama</h2>
+<section class="section" id="howSection">
+ <div class="section-kicker">Nasıl çalışır?</div>
+ <h2 class="section-title">Oy kullanmak çok kolay.</h2>
+ <p class="section-desc">E-posta adresini doğrula, favori yarışmacılarını seç ve oyunu gönder. Hayal grubunu ayrıca oluşturabilirsin.</p>
+ <div class="legal-grid">
+  <article class="legal-card"><h3>01 · Hesabını doğrula</h3><p>E-posta adresine gelen doğrulama koduyla giriş yap.</p></article>
+  <article class="legal-card"><h3>02 · Favorilerini seç</h3><p>Kadınlar ve erkekler için bireysel oylamaya katıl.</p></article>
+  <article class="legal-card"><h3>03 · Grubunu oluştur</h3><p>Hayalindeki beş kişilik grubu seçip kaydet.</p></article>
+ </div>
+</section>
+
+<section class="section" id="accountSection">
+ <div class="section-kicker">Hesap</div>
+ <h2 class="section-title">Topluluğa katıl.</h2>
+ <div class="panel">
+  <h2>E-posta doğrulama</h2>
   <p class="muted">Oy kullanmak için e-posta adresine gönderilen 6 haneli kodu gir.</p>
   <div class="authgrid">
    <input id="email" type="email" placeholder="E-posta adresin" autocomplete="email">
@@ -44,35 +210,72 @@ main{max-width:1040px;margin:auto;padding:24px 20px 40px}.panel,.hero{background
   </div>
   <div id="authStatus" class="notice muted">Henüz giriş yapılmadı.</div>
   <button id="signOut" class="hidden">Çıkış yap</button>
- </section>
+ </div>
+</section>
 
- <section id="vote" class="panel">
-  <h2>Oylarını kullan</h2>
-  <p class="muted">Her kategoride bir yarışmacı seç. Beş seçimin de farklı olması gerekir.</p>
-  <div class="row"><label for="division">Grup</label><select id="division" style="max-width:220px"><option value="girlband">Kadınlar</option><option value="boyband">Erkekler</option></select></div>
-  <div id="categoryChoices"></div>
+<section class="section" id="voteSection">
+ <div class="section-kicker">Fan voting</div>
+ <h2 class="section-title">Favorini seç, oyunu kullan.</h2>
+ <p class="section-desc">Her kategoride bir yarışmacı seç. Aynı kişiyi birden fazla kategoride seçemezsin. Kadın ve erkek oylamaları birbirinden bağımsızdır.</p>
+ <div class="panel">
+  <div class="vote-toolbar">
+   <div><h2>Bireysel oylama</h2><span class="muted small">5 kategori · 5 farklı yarışmacı</span></div>
+   <select id="division"><option value="girlband">Girlband</option><option value="boyband">Boyband</option></select>
+  </div>
+  <div id="categoryChoices" class="role-grid"></div>
   <div id="voteStatus" class="notice muted">Giriş yaptıktan sonra oylarını gönderebilirsin.</div>
-  <button id="submitVotes" class="primary" disabled>Oylarımı gönder</button>
- </section>
+  <button id="submitVotes" class="primary wide-btn" disabled>Oylarımı gönder</button>
+ </div>
+</section>
 
- <section id="dream" class="panel hidden">
-  <h2>Hayal grubunu kur</h2>
-  <p class="muted">Aynı gruptan beş farklı yarışmacı seç.</p>
-  <div class="row"><label for="dreamDivision">Grup</label><select id="dreamDivision" style="max-width:220px"><option value="girlband">Kadınlar</option><option value="boyband">Erkekler</option></select></div>
-  <div id="dreamChoices"></div>
+<section class="section" id="dreamSection">
+ <div class="section-kicker">Dream group</div>
+ <h2 class="section-title">Hayalindeki 5’liyi oluştur.</h2>
+ <p class="section-desc">Her pozisyon için farklı bir yarışmacı seç. Girlband ve Boyband hayal grupları ayrı kaydedilir.</p>
+ <div class="panel">
+  <div class="vote-toolbar">
+   <h2>Hayal grubu seçimi</h2>
+   <select id="dreamDivision"><option value="girlband">Girlband</option><option value="boyband">Boyband</option></select>
+  </div>
+  <div id="dreamChoices" class="role-grid"></div>
   <div id="dreamStatus" class="notice muted"></div>
-  <button id="saveDream" class="primary" disabled>Hayal grubumu kaydet</button>
- </section>
+  <button id="saveDream" class="primary wide-btn" disabled>Takımını onayla</button>
+ </div>
+</section>
 
- <section id="results" class="panel hidden">
-  <h2>Canlı sonuçlar</h2>
-  <div class="row"><label for="resultDivision">Grup</label><select id="resultDivision" style="max-width:220px"><option value="girlband">Kadınlar</option><option value="boyband">Erkekler</option></select></div>
-  <div id="resultsContent" class="muted">Sonuçlar yükleniyor…</div>
-  <button id="refreshResults">Sonuçları yenile</button>
- </section>
+<section class="section" id="resultsSection">
+ <div class="section-kicker">Topluluk istatistikleri</div>
+ <h2 class="section-title">Oyların nabzı.</h2>
+ <p class="section-desc">Bireysel oylama sonuçları kategorilere göre listelenir. Veriler mevcut sonuç kaynağından yüklenir.</p>
+ <button class="stats-toggle" id="statsToggle">
+  <span><strong>CANLI İSTATİSTİKLER</strong><span>Bireysel oylama sonuçlarını göster</span></span>
+  <b class="minus" id="statsMark">−</b>
+ </button>
+ <div id="statsContent">
+  <div class="stats-columns">
+   <div class="stats-card"><h3>♀ GIRLBAND</h3><div id="girlResults" class="muted">Sonuçlar yükleniyor…</div></div>
+   <div class="stats-card boy"><h3>♂ BOYBAND</h3><div id="boyResults" class="muted">Sonuçlar yükleniyor…</div></div>
+  </div>
+  <button id="refreshResults" class="secondary" style="margin-top:18px">Sonuçları yenile</button>
+ </div>
+</section>
 
- <div class="legal"><b>YASAL BİLGİLENDİRME</b><br>MyBig5Vote bağımsız bir hayran oylama platformudur. BIG5 veya yapımcılarıyla resmî bağlantısı, ortaklığı ya da sponsorluğu bulunmamaktadır. Yarışmacı isimleri ve ilgili içeriklerin hakları sahiplerine aittir.</div>
+<section class="section" id="aboutSection">
+ <div class="section-kicker">MyBig5Vote</div>
+ <h2 class="section-title">Bağımsız hayran projesi.</h2>
+ <div class="legal-grid">
+  <article class="legal-card"><h3>Bağımsız hayran projesi</h3><p>Bu platform yalnızca topluluk eğlencesi ve hayran oylaması amacıyla hazırlanmıştır. Resmî sonuç veya temsil iddiası taşımaz.</p></article>
+  <article class="legal-card"><h3>Oy gizliliği</h3><p>Herkese açık sonuçlarda yalnızca yarışmacı adları, toplam oy sayıları ve yüzdeler gösterilir. Oy verenlerin e-posta adresleri ve hesap kimlikleri sonuç listelerinde yayınlanmaz.</p></article>
+  <article class="legal-card"><h3>İletişim</h3><p>Siteyle ilgili soru, düzeltme veya kaldırma talepleri için e-posta gönderebilirsin.</p></article>
+ </div>
+ <a class="contact-link" href="mailto:iletisimmyvote@gmail.com">✉ iletisimmyvote@gmail.com</a>
+ <footer class="site-footer">
+  <div><div class="brand">✦ MyBig5<span class="vote-word">Vote</span></div><div class="small">© 2026 MyBig5Vote · Bağımsız hayran oylaması</div></div>
+  <a href="mailto:iletisimmyvote@gmail.com">İletişim</a>
+ </footer>
+</section>
 </main>
+
 <script>
 (() => {
 'use strict';
@@ -91,7 +294,7 @@ const msg = (id,text,kind='muted') => { $(id).textContent=text; $(id).className=
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderVote(){
  const div=$('division').value;
- $('categoryChoices').innerHTML=categories.map(c=>`<div class="row"><b>${esc(c)}</b><select data-cat="${esc(c)}"><option value="">Yarışmacı seç</option>${roster[div].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>`).join('');
+ $('categoryChoices').innerHTML=categories.map((c,i)=>`<div class="role-card"><label>${i+1}. Pozisyon · ${esc(c)}</label><select data-cat="${esc(c)}"><option value="">Yarışmacı seç</option>${roster[div].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select><div class="muted small">Bu kategori için bir yarışmacı belirle.</div></div>`).join('');
  document.querySelectorAll('[data-cat]').forEach(s=>s.value=picks[s.dataset.cat]||'');
  validateVote();
 }
@@ -102,7 +305,7 @@ function validateVote(){
 }
 function renderDream(){
  const div=$('dreamDivision').value;
- $('dreamChoices').innerHTML=roles.map(r=>`<div class="row"><b>${esc(r)}</b><select data-role="${esc(r)}"><option value="">Yarışmacı seç</option>${roster[div].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>`).join('');
+ $('dreamChoices').innerHTML=roles.map((r,i)=>`<div class="role-card"><label>${i+1}. Pozisyon</label><select data-role="${esc(r)}"><option value="">${esc(r)} seç</option>${roster[div].map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select><div class="muted small">${esc(r)}</div></div>`).join('');
  document.querySelectorAll('[data-role]').forEach(s=>s.value=dream[s.dataset.role]||'');
  validateDream();
 }
@@ -117,10 +320,12 @@ async function refreshSession(){
  session=data.session;
  if(session){
   $('authStatus').textContent='Giriş yapıldı: '+(session.user.email||'doğrulanmış hesap');
-  $('authStatus').className='notice good'; $('signOut').classList.remove('hidden');
+  $('authStatus').className='notice good';
+  $('signOut').classList.remove('hidden');
  } else {
   $('authStatus').textContent='Henüz giriş yapılmadı.';
-  $('authStatus').className='notice muted'; $('signOut').classList.add('hidden');
+  $('authStatus').className='notice muted';
+  $('signOut').classList.add('hidden');
  }
  validateVote(); validateDream();
 }
@@ -171,28 +376,35 @@ $('saveDream').onclick=async()=>{
  else msg('dreamStatus','Hayal grubun kaydedildi.','good');
 };
 async function loadResults(){
- const {data,error}=await sb.from('public_vote_results_v2').select('*').eq('division',$('resultDivision').value).order('category').order('vote_count',{ascending:false});
- if(error){$('resultsContent').textContent='Sonuçlar yüklenemedi: '+error.message;return;}
- if(!data||!data.length){$('resultsContent').textContent='Henüz sonuç bulunmuyor.';return;}
- $('resultsContent').innerHTML=categories.map(c=>{
-  const rows=data.filter(x=>x.category===c);
-  return `<h3>${esc(c)}</h3>`+(rows.length?rows.map(x=>`<div class="row"><span>${esc(x.contestant_name)}</span><b>${Number(x.vote_count)} oy · %${Number(x.percentage).toFixed(2)}</b></div>`).join(''):'<p class="muted">Henüz oy yok.</p>');
- }).join('');
+ const renderDivision=async(div,target)=>{
+  const {data,error}=await sb.from('public_vote_results_v2').select('*').eq('division',div).order('category').order('vote_count',{ascending:false});
+  const el=$(target);
+  if(error){el.textContent='Sonuçlar yüklenemedi: '+error.message;return;}
+  if(!data||!data.length){el.textContent='Henüz sonuç bulunmuyor.';return;}
+  el.innerHTML=categories.map(c=>{
+   const rows=data.filter(x=>x.category===c);
+   return `<div class="stat-category">${esc(c)}</div>`+(rows.length?rows.map((x,i)=>`<div class="stat-row"><span class="stat-rank">${String(i+1).padStart(2,'0')}</span><span class="stat-name">${esc(x.contestant_name)}</span><span class="stat-value"><b>${Number(x.vote_count)} oy</b>%${Number(x.percentage).toFixed(1)}</span></div>`).join(''):'<p class="muted small">Henüz oy yok.</p>');
+  }).join('');
+ };
+ await Promise.all([renderDivision('girlband','girlResults'),renderDivision('boyband','boyResults')]);
 }
-$('refreshResults').onclick=loadResults;$('resultDivision').onchange=loadResults;
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
- ['vote','dream','results'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));
- if(b.dataset.tab==='results')loadResults();
-});
+$('refreshResults').onclick=loadResults;
+$('menuButton').onclick=()=> $('menuPanel').classList.toggle('hidden');
+document.querySelectorAll('#menuPanel a').forEach(a=>a.onclick=()=> $('menuPanel').classList.add('hidden'));
+$('accountButton').onclick=()=> $('accountSection').scrollIntoView({behavior:'smooth'});
+$('heroVote').onclick=()=> $('voteSection').scrollIntoView({behavior:'smooth'});
+$('howButton').onclick=()=> $('howSection').scrollIntoView({behavior:'smooth'});
+$('statsToggle').onclick=()=>{const open=$('statsContent').classList.toggle('hidden');$('statsMark').textContent=open?'+':'−';};
 sb.auth.onAuthStateChange((_event,s)=>{
  session=s;
  if(session){
   $('authStatus').textContent='Giriş yapıldı: '+(session.user.email||'doğrulanmış hesap');
-  $('authStatus').className='notice good'; $('signOut').classList.remove('hidden');
+  $('authStatus').className='notice good';
+  $('signOut').classList.remove('hidden');
  } else {
   $('authStatus').textContent='Henüz giriş yapılmadı.';
-  $('authStatus').className='notice muted'; $('signOut').classList.add('hidden');
+  $('authStatus').className='notice muted';
+  $('signOut').classList.add('hidden');
  }
  validateVote(); validateDream();
 });
