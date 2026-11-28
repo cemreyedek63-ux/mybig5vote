@@ -5,24 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080a0b">
 <title>MyBig5Vote · Season 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#080a0b;--panel:#111819;--line:#293436;--text:#f4f5f5;--muted:#929c9d;--pink:#e84b70;--blue:#75b9e8;--green:#79bda3}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.55}
+:root{color-scheme:dark;--bg:#080a0b;--panel:#111819;--line:#293436;--text:#f4f5f5;--muted:#929c9d;--pink:#d5566b;--blue:#75b9e8;--green:#79bda3}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg) radial-gradient(620px 520px at 88% 190px,rgba(121,189,163,.11),transparent 70%) no-repeat;color:var(--text);font-family:'Manrope',Arial,sans-serif;line-height:1.55}
 button,input,select{font:inherit}button{cursor:pointer;color:var(--text);border:1px solid var(--line);background:#171e20;border-radius:13px;padding:13px 18px}button:disabled{opacity:.4;cursor:not-allowed}
-.primary{background:var(--pink);border-color:var(--pink);font-weight:bold}.secondary{background:transparent}.hidden{display:none!important}
-header{height:82px;position:sticky;top:0;z-index:10;background:#080a0bf2;border-bottom:1px solid var(--line)}
-.header-inner{max-width:1200px;height:100%;margin:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:25px;font-weight:850;color:white;text-decoration:none}.brand span{color:var(--pink)}.header-actions{display:flex;gap:12px;align-items:center}
-.account-btn{background:var(--green);color:#092019;border:0;border-radius:30px}.menu-btn{font-size:25px;background:transparent;border:0}
-.menu-panel{position:absolute;right:15px;top:72px;width:245px;padding:10px;background:#141a1c;border:1px solid var(--line);border-radius:15px}
+.primary{background:var(--pink);border-color:var(--pink);font-weight:800;color:#fff}.secondary{background:transparent}.hidden{display:none!important}
+header{height:66px;position:sticky;top:0;z-index:10;background:rgba(10,12,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #1d2426}
+.header-inner{max-width:1200px;height:100%;margin:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:clamp(19px,5.6vw,24px);font-weight:800;color:white;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}.brand span{color:var(--pink)}.brand .star{font-style:normal;font-size:.62em;margin-right:6px;vertical-align:middle}
+.header-actions{display:flex;gap:12px;align-items:center}
+.account-btn{background:var(--green);color:#092019;border:0;border-radius:30px;padding:9px 20px;font-size:15px;font-weight:500}.menu-btn{font-size:25px;background:transparent;border:0;padding:6px 10px}
+.menu-panel{position:absolute;right:15px;top:60px;width:245px;padding:10px;background:#141a1c;border:1px solid var(--line);border-radius:15px}
 .menu-panel a{display:block;color:white;text-decoration:none;padding:12px}
-main{max-width:1200px;margin:auto;padding:0 22px 60px}.hero{min-height:520px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;padding:55px 0}
-.eyebrow,.kicker{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:3px}h1{font-size:clamp(45px,7vw,78px);line-height:1.05;letter-spacing:-3px;margin:22px 0}h1 span{display:block;color:var(--pink)}
-.hero-copy{font-size:19px;color:#aab2b2;line-height:1.7}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.hero-actions button{border-radius:30px;padding:15px 20px}
-.silhouette{border:1px solid #704052;border-radius:25px;overflow:hidden;background:linear-gradient(#555,#111)}.silhouette svg{width:100%;display:block}
-.section{padding:55px 0;border-top:1px solid #20282a}h2{font-size:clamp(30px,4vw,48px);margin:8px 0 12px}.desc{color:var(--muted);max-width:750px;margin-bottom:25px}
+main{max-width:1200px;margin:auto;padding:0 22px 60px}
+.hero{padding:72px 0 48px}
+.eyebrow,.kicker{color:var(--green);font-size:13px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:'';width:13px;height:13px;border-radius:50%;background:var(--pink);box-shadow:0 0 16px var(--pink);flex:0 0 auto}
+h1{font-size:clamp(40px,11.6vw,86px);line-height:1.03;letter-spacing:-.06em;margin:26px 0 24px;font-weight:800}h1 span{display:block;color:var(--pink)}
+.hero-copy{font-size:17px;color:#98a2a3;line-height:1.9;max-width:660px;margin:0}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 30px}.hero-actions button{border-radius:40px;padding:17px 28px;font-weight:800;font-size:16px}
+.hero-actions .secondary{border:1px solid #2a3234;background:#101517}
+.dot-line{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px;margin:0}
+.dot-line::before{content:'';width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);flex:0 0 auto}
+.hero-img{margin-top:46px;border-radius:34px;overflow:hidden;border:1px solid #6b3a4c;background:#111}.hero-img img{display:block;width:100%;height:auto}
+.section{padding:55px 0;border-top:1px solid #20282a}h2{font-size:clamp(30px,4vw,48px);margin:8px 0 12px;letter-spacing:-.03em}.desc{color:var(--muted);max-width:750px;margin-bottom:25px}
 .panel{background:linear-gradient(145deg,#111819,#0d1213);border:1px solid var(--line);border-radius:22px;padding:22px;margin:20px 0}.panel h3{margin-top:0}
 .muted{color:var(--muted)}input,select{width:100%;padding:14px;background:#0b1011;color:white;border:1px solid #343e40;border-radius:12px}
 .authgrid{display:grid;grid-template-columns:1fr auto;gap:12px}.notice{padding:13px;border-radius:12px;background:#151e20;border:1px solid #303b3d;margin:14px 0}
@@ -35,43 +47,95 @@ main{max-width:1200px;margin:auto;padding:0 22px 60px}.hero{min-height:520px;dis
 .stats-card h3{color:var(--pink)}.stats-card.boy h3{color:var(--blue)}
 .stat-category{margin:20px 0 10px;color:#aab4b4;font-weight:bold}.stat-row{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;background:#171f21;border:1px solid #293436;border-radius:12px;padding:11px;margin:8px 0}
 .stat-rank{color:var(--pink);font-weight:bold}.boy .stat-rank{color:var(--blue)}.stat-name{overflow-wrap:anywhere}.stat-value{text-align:right;font-size:12px;white-space:nowrap}.stat-value b{display:block;color:white;font-size:14px}
-.legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.legal-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#0e1314}.legal-card p{font-size:14px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}footer a{color:var(--green)}
+.legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.legal-card{border:1px solid var(--line);border-radius:18px;padding:22px;background:#0e1314}.legal-card h3{margin:0 0 10px}.legal-card p{font-size:14px;color:var(--muted);margin:0}
+.mail{margin:28px 0 0}.mail a{color:var(--green);text-decoration:none;font-size:17px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:34px 0 10px;color:var(--muted)}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.foot-top .brand{font-size:21px}.foot-top a:last-child{color:var(--green);text-decoration:none;font-size:14px}
+footer p{margin:14px 0 0;font-size:14px}
 .check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.contestant-check{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#121919}.contestant-check input{width:19px;height:19px;accent-color:var(--pink);flex:0 0 auto}
-@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:auto;padding:45px 0}.role-grid,.stats-columns,.legal-grid,.check-grid{grid-template-columns:1fr}.authgrid{grid-template-columns:1fr}.hero-actions button{width:100%}h1{letter-spacing:-2px}}
+/* İstatistik tasarımı */
+.stat-row.ind{grid-template-columns:28px 36px 1fr auto}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:bold;background:#3a2530;color:#f0b8c6}
+.boy .avatar{background:#1f3548;color:#a8d4f2}
+.role-block{border-top:1px solid var(--line);padding:14px 0 6px}
+.role-block:first-child{border-top:0}
+.role-title{color:#aab4b4;letter-spacing:1px;margin-bottom:10px}
+.leader{background:#171f21;border-radius:12px;padding:12px 14px;margin:8px 0}
+.leader b{display:block;color:white}
+.leader span{font-size:14px;font-weight:bold;color:var(--pink)}
+.boy .leader span{color:var(--blue)}
+.tie{text-align:right;color:var(--muted);font-size:14px}
+/* Bireysel oylama kartları */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:940px}
+.pcard{border:2px solid #5c3347;border-radius:26px;padding:10px;background:#0f1417;min-width:0}
+.pcard.boy{border-color:#28506f}
+.pphoto{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;display:block;border:1px solid #2a3234}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:18px 4px 2px}
+.phead b{color:var(--pink);font-size:15px;letter-spacing:.03em}
+.pcard.boy .phead b{color:var(--blue)}
+.phead small{color:var(--muted);font-size:12px;white-space:nowrap}
+.pdesc{color:var(--muted);font-size:13px;margin:6px 4px 12px;line-height:1.4}
+.picklist{max-height:190px;overflow-y:auto;padding:2px;scrollbar-width:none}
+.picklist::-webkit-scrollbar{display:none}
+.pick{display:block;width:100%;text-align:left;padding:10px 12px;margin:0 0 7px;border-radius:13px;font-size:15px;line-height:1.3;border:1.5px solid #4a2c3a;background:#1f1519;color:var(--text)}
+.pick.sel{border:2px solid #e07a9c;background:#2c1b26;padding:9.5px 11.5px}
+.pcard.boy .pick{border-color:#2a3f57;background:#121a26}
+.pcard.boy .pick.sel{border:2px solid #7bb8ee;background:#172940}
+.pcount{color:var(--muted);font-size:13px;margin:8px 4px 12px}
+.pvote{width:100%;border-radius:40px;padding:15px 12px;line-height:1.25;margin:0}
+.pcard .notice{font-size:12px;padding:8px 10px;margin:10px 0 0}
+.pcard .notice:empty{display:none}
+.note{color:var(--muted);margin:22px 0 0;max-width:940px}
+@media(max-width:760px){.hero{padding:48px 0 36px}.role-grid,.stats-columns,.legal-grid,.check-grid{grid-template-columns:1fr}.authgrid{grid-template-columns:1fr}.hero-actions button{flex:0 1 auto}}
 </style>
 </head>
 <body>
 <header><div class="header-inner">
-<a href="#home" class="brand">✦ MyBig5<span>Vote</span></a>
+<a href="#home" class="brand"><i class="star">✦</i>MyBig5<span>Vote</span></a>
 <div class="header-actions"><button class="account-btn" id="accountButton">Hesabım</button><button class="menu-btn" id="menuButton">☰</button></div>
 <div class="menu-panel hidden" id="menuPanel">
 <a href="#voteSection">Bireysel Oylama</a><a href="#girlSection">Girlband Oluştur</a><a href="#boySection">Boyband Oluştur</a><a href="#resultsSection">İstatistikler</a><a href="#aboutSection">Hakkımızda</a>
 </div></div></header>
 <main>
-<section class="hero" id="home"><div>
-<div class="eyebrow">SEASON 2 · FAN VOTING</div><h1>Hayalindeki grubu <span>sen belirle!</span></h1>
-<p class="hero-copy">Favori yarışmacılarını seç, bireysel oylamaya katıl ve kendi Girlband veya Boyband kadronu oluştur.</p>
-<div class="hero-actions"><button class="primary" id="heroVote">✦ Bireysel Oylama</button><button class="secondary" id="girlButton">Girlband Oluştur</button><button class="secondary" id="boyButton">Boyband Oluştur</button></div>
-<p class="muted">Bağımsız hayran topluluğu projesi</p></div>
-<div class="silhouette"><svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#777"/><stop offset="1" stop-color="#111"/></linearGradient></defs><rect width="800" height="330" fill="url(#bg)"/><path d="M0 275H800" stroke="#aaa" opacity=".5"/><g fill="#050606">
-<g transform="translate(15)"><circle cx="45" cy="85" r="22"/><path d="M20 110Q45 95 70 110L85 230 70 230 80 310H52L45 235 35 310H10L22 230 8 230Z"/></g>
-<g transform="translate(110 5)"><circle cx="45" cy="80" r="21"/><path d="M20 105Q45 92 70 105L82 225 68 225 78 310H52L45 230 35 310H10L22 225 8 225Z"/></g>
-<g transform="translate(210)"><circle cx="45" cy="85" r="22"/><path d="M20 110Q45 95 70 110L85 230 70 230 80 310H52L45 235 35 310H10L22 230 8 230Z"/></g>
-<g transform="translate(310 5)"><circle cx="45" cy="80" r="21"/><path d="M20 105Q45 92 70 105L82 225 68 225 78 310H52L45 230 35 310H10L22 225 8 225Z"/></g>
-<g transform="translate(410)"><circle cx="45" cy="85" r="22"/><path d="M20 110Q45 95 70 110L85 230 70 230 80 310H52L45 235 35 310H10L22 230 8 230Z"/></g>
-<g transform="translate(510 5)"><circle cx="45" cy="80" r="21"/><path d="M20 105Q45 92 70 105L82 225 68 225 78 310H52L45 230 35 310H10L22 225 8 225Z"/></g>
-<g transform="translate(610)"><circle cx="45" cy="85" r="22"/><path d="M20 110Q45 95 70 110L85 230 70 230 80 310H52L45 235 35 310H10L22 230 8 230Z"/></g>
-<g transform="translate(710 5)"><circle cx="45" cy="80" r="21"/><path d="M20 105Q45 92 70 105L82 225 68 225 78 310H52L45 230 35 310H10L22 225 8 225Z"/></g></g></svg></div>
+<section class="hero" id="home">
+<div class="eyebrow">Season 2 · Fan Voting</div>
+<h1>Hayalindeki grubu <span>sen belirle!</span></h1>
+<p class="hero-copy">Favori yarışmacılarını keşfet, oylamalara katıl ve kendi ideal 5’li grubunu oluştur.</p>
+<div class="hero-actions"><button class="primary" id="heroVote">✦ Hemen Oy Ver</button><button class="secondary" id="howButton">Nasıl Çalışır?</button></div>
+<p class="dot-line">Bağımsız hayran topluluğu projesi</p>
+<div class="hero-img"><img src="hero.jpg" alt="Girlband ve Boyband siluetleri"></div>
 </section>
-<section class="section"><div class="kicker">NASIL ÇALIŞIR?</div><h2>Oy kullanmak çok kolay.</h2><p class="desc">E-posta adresini doğrula, bireysel oylamada beş farklı yarışmacı seç. Grup kadronu ayrıca oluştur.</p>
-<div class="legal-grid"><article class="legal-card"><h3>01 · Hesabını doğrula</h3><p>E-posta adresine gelen kodla giriş yap.</p></article><article class="legal-card"><h3>02 · Beş kişi seç</h3><p>Bireysel oylamada aynı bölümden beş farklı yarışmacı seç.</p></article><article class="legal-card"><h3>03 · Grubunu oluştur</h3><p>Girlband veya Boyband için altı rolü doldur.</p></article></div></section>
+<section class="section" id="howSection"><div class="kicker">NASIL ÇALIŞIR?</div><h2>Oy kullanmak çok kolay.</h2><p class="desc">E-posta adresini doğrula, bireysel oylamada favori yarışmacılarını seç. Grup kadronu ayrıca oluştur.</p>
+<div class="legal-grid"><article class="legal-card"><h3>01 · Hesabını doğrula</h3><p>E-posta adresine gelen kodla giriş yap.</p></article><article class="legal-card"><h3>02 · Favorilerini seç</h3><p>Girlband ve Boyband için istediğin 1–5 yarışmacıyı seç.</p></article><article class="legal-card"><h3>03 · Grubunu oluştur</h3><p>Girlband veya Boyband için altı rolü doldur.</p></article></div></section>
 <section class="section" id="accountSection"><div class="kicker">HESAP</div><h2>Topluluğa katıl.</h2><div class="panel"><h3>E-posta doğrulama</h3><p class="muted">Oy kullanmak için e-posta adresine gönderilen 6 haneli kodu gir.</p>
 <div class="authgrid"><input id="email" type="email" placeholder="E-posta adresin"><button id="sendCode" class="primary">Kod gönder</button><input id="otp" inputmode="numeric" maxlength="6" placeholder="6 haneli kod"><button id="verifyCode">Kodu doğrula</button></div>
 <div id="authStatus" class="notice">Henüz giriş yapılmadı.</div><button id="signOut" class="hidden">Çıkış yap</button></div></section>
-<section class="section" id="voteSection"><div class="kicker">FAN VOTING</div><h2>Beş favorini seç.</h2><p class="desc">Girlband veya Boyband yarışmacılarından beş farklı kişiyi seç. Bireysel oylamada kategori/pozisyon bulunmaz. Her e-posta adresi bir kez oy kullanabilir.</p>
-<div class="panel"><div class="toolbar"><h3>Bireysel oylama · 5 kişi</h3><select id="division"><option value="girlband">Girlband</option><option value="boyband">Boyband</option></select></div>
-<div id="contestantChoices" class="check-grid"></div><div id="voteCount" class="notice">0/5 kişi seçildi.</div><div id="voteStatus" class="notice">Giriş yaptıktan sonra oyunu gönderebilirsin.</div><button id="submitVotes" class="primary wide" disabled>Oylarımı gönder</button></div></section><section class="section" id="girlSection"><div class="kicker">GIRLBAND</div><h2>Girlband Oluştur.</h2><p class="desc">Altı pozisyon için altı farklı yarışmacı seç.</p><div class="panel"><div id="girlChoices" class="role-grid"></div><div id="girlStatus" class="notice">Grubunu oluşturmak için giriş yap.</div><button id="saveGirl" class="primary wide" disabled>Girlband'imi kaydet</button></div></section>
+
+<section class="section" id="voteSection"><div class="kicker">Bireysel Destek</div><h2>Bireysel Oylama</h2>
+<div class="pgrid">
+<div class="pcard">
+<img class="pphoto" src="girl.jpg" alt="Girlband">
+<div class="phead"><b>♀ GIRLBAND</b><small id="girlTotal"></small></div>
+<p class="pdesc">İstediğin 1–5 kadın yarışmacıyı seç.</p>
+<div class="picklist" id="girlList"></div>
+<div class="pcount" id="girlCount">0/5 seçildi</div>
+<button class="primary pvote" id="girlVoteBtn" disabled>Onayla</button>
+<div id="girlVoteStatus" class="notice"></div>
+</div>
+<div class="pcard boy">
+<img class="pphoto" src="boy.jpg" alt="Boyband">
+<div class="phead"><b>♂ BOYBAND</b><small id="boyTotal"></small></div>
+<p class="pdesc">İstediğin 1–5 erkek yarışmacıyı seç.</p>
+<div class="picklist" id="boyList"></div>
+<div class="pcount" id="boyCount">0/5 seçildi</div>
+<button class="primary pvote" id="boyVoteBtn" disabled>Onayla</button>
+<div id="boyVoteStatus" class="notice"></div>
+</div>
+</div>
+<p class="note">5 kişi seçmek zorunlu değildir. Daha az kişi seçebilirsin. Girlband ve Boyband oyları birbirinden bağımsızdır.</p>
+</section>
+
+<section class="section" id="girlSection"><div class="kicker">GIRLBAND</div><h2>Girlband Oluştur.</h2><p class="desc">Altı pozisyon için altı farklı yarışmacı seç.</p><div class="panel"><div id="girlChoices" class="role-grid"></div><div id="girlStatus" class="notice">Grubunu oluşturmak için giriş yap.</div><button id="saveGirl" class="primary wide" disabled>Girlband'imi kaydet</button></div></section>
 
 <section class="section" id="boySection"><div class="kicker">BOYBAND</div><h2>Boyband Oluştur.</h2><p class="desc">Altı pozisyon için altı farklı yarışmacı seç.</p><div class="panel"><div id="boyChoices" class="role-grid"></div><div id="boyStatus" class="notice">Grubunu oluşturmak için giriş yap.</div><button id="saveBoy" class="primary wide" disabled>Boyband'imi kaydet</button></div></section>
 
@@ -109,11 +173,14 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}footer
 <h2>Bağımsız hayran projesi.</h2>
 <div class="legal-grid">
 <article class="legal-card"><h3>Bağımsız hayran projesi</h3><p>Bu platform yalnızca topluluk eğlencesi ve hayran oylaması amacıyla hazırlanmıştır. Resmî sonuç veya temsil iddiası taşımaz.</p></article>
-<article class="legal-card"><h3>Oy gizliliği</h3><p>Herkese açık sonuçlarda yarışmacı adları, toplam oy sayıları ve yüzdeler gösterilir. Oy verenlerin e-posta adresleri yayınlanmaz.</p></article>
-<article class="legal-card"><h3>İletişim</h3><p>Siteyle ilgili soru ve talepler için e-posta gönderebilirsin.</p></article>
+<article class="legal-card"><h3>Oy gizliliği</h3><p>Herkese açık sonuçlarda yalnızca yarışmacı adları, toplam oy sayıları ve yüzdeler gösterilir. Oy verenlerin e-posta adresleri ve hesap kimlikleri sonuç listelerinde yayınlanmaz.</p></article>
+<article class="legal-card"><h3>İletişim</h3><p>Siteyle ilgili soru, düzeltme veya kaldırma talepleri için e-posta gönderebilirsin.</p></article>
 </div>
-<p><a href="mailto:iletisimmyvote@gmail.com" style="color:var(--green)">iletisimmyvote@gmail.com</a></p>
-<footer>© 2026 MyBig5Vote · Bağımsız hayran oylaması</footer>
+<p class="mail"><a href="mailto:iletisimmyvote@gmail.com">✉ iletisimmyvote@gmail.com</a></p>
+<footer>
+<div class="foot-top"><a href="#home" class="brand"><i class="star">✦</i>MyBig5<span>Vote</span></a><a href="mailto:iletisimmyvote@gmail.com">İletişim</a></div>
+<p>© 2026 MyBig5Vote · Bağımsız hayran oylaması</p>
+</footer>
 </section>
 </main>
 
@@ -132,30 +199,60 @@ boyband:['Kıvanç Öztürk','Poyraz Mert','Ömür Özkapıcı','Efe Adabaş','D
 };
 
 const $=id=>document.getElementById(id);
-let session=null,selected=new Set(),girlPicks={},boyPicks={};
+let session=null,girlPicks={},boyPicks={};
+const picks={girlband:new Set(),boyband:new Set()};
+const ids={
+girlband:{list:'girlList',count:'girlCount',btn:'girlVoteBtn',st:'girlVoteStatus'},
+boyband:{list:'boyList',count:'boyCount',btn:'boyVoteBtn',st:'boyVoteStatus'}
+};
+const loginHint='Oy göndermek için önce giriş yap.';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const msg=(id,text,type='')=>{$(id).textContent=text;$(id).className='notice '+type;};
 
-function renderVote(){
-const div=$('division').value;
-$('contestantChoices').innerHTML=roster[div].map(n=>`<label class="contestant-check"><input type="checkbox" value="${esc(n)}" ${selected.has(n)?'checked':''}><span>${esc(n)}</span></label>`).join('');
-document.querySelectorAll('#contestantChoices input').forEach(c=>c.onchange=()=>{
-if(c.checked){
-if(selected.size>=5){c.checked=false;msg('voteStatus','En fazla beş farklı yarışmacı seçebilirsin.','bad');return;}
-selected.add(c.value);
-}else selected.delete(c.value);
-updateVoteCount();
-});
-updateVoteCount();
+function renderPicks(div){
+const i=ids[div];
+$(i.list).innerHTML=roster[div].map(n=>`<button type="button" class="pick${picks[div].has(n)?' sel':''}" data-name="${esc(n)}">${esc(n)}</button>`).join('');
+updatePick(div);
 }
 
-function updateVoteCount(){
-$('voteCount').textContent=selected.size+'/5 kişi seçildi.';
-$('submitVotes').disabled=!session||selected.size!==5;
+function updatePick(div){
+const i=ids[div],n=picks[div].size;
+$(i.count).textContent=n+'/5 seçildi';
+$(i.btn).disabled=!session||n<1||n>5;
+if(!session){if(!$(i.st).textContent)msg(i.st,loginHint);}
+else if($(i.st).textContent===loginHint)msg(i.st,'');
 }
 
-$('division').onchange=()=>{selected.clear();renderVote();msg('voteStatus','Yeni bölüm için beş yarışmacı seç.');};
+function togglePick(div,e){
+const b=e.target.closest('.pick');
+if(!b)return;
+const n=b.dataset.name,set=picks[div],i=ids[div];
+if(set.has(n))set.delete(n);
+else{
+if(set.size>=5){msg(i.st,'En fazla 5 kişi seçebilirsin.','bad');return;}
+set.add(n);
+}
+b.classList.toggle('sel',set.has(n));
+if($(i.st).textContent!==loginHint)msg(i.st,'');
+updatePick(div);
+}
+
+async function submitPicks(div){
+const i=ids[div];
+if(!session){msg(i.st,'Önce e-posta doğrulaması yap.','bad');return;}
+const names=[...picks[div]];
+if(names.length<1||names.length>5)return;
+$(i.btn).disabled=true;
+const {error}=await sb.rpc('submit_individual_votes_v3',{p_division:div,p_names:names});
+if(error){msg(i.st,'Oy kaydedilemedi: '+error.message,'bad');updatePick(div);}
+else{
+msg(i.st,'Oyların kaydedildi. Bu bölümde tekrar oy kullanamazsın.','good');
+picks[div].clear();
+renderPicks(div);
+await loadResults();
+}
+}
 
 function renderBand(div){
 const data=div==='girlband'?girlPicks:boyPicks;
@@ -208,7 +305,8 @@ $('authStatus').textContent='Henüz giriş yapılmadı.';
 $('authStatus').className='notice';
 $('signOut').classList.add('hidden');
 }
-updateVoteCount();
+updatePick('girlband');
+updatePick('boyband');
 validateBand('girlband');
 validateBand('boyband');
 }
@@ -230,20 +328,12 @@ const {data,error}=await sb.auth.verifyOtp({email,token,type:'email'});
 if(error)msg('authStatus','Kod doğrulanamadı: '+error.message,'bad');
 else{session=data.session;await refreshSession();msg('authStatus','E-posta doğrulandı, giriş yapıldı.','good');}
 };
-$('signOut').onclick=async()=>{await sb.auth.signOut();await refreshSession();};$('submitVotes').onclick=async()=>{
-if(!session){msg('voteStatus','Önce e-posta doğrulaması yap.','bad');return;}
-if(selected.size!==5)return;
-const names=[...selected],div=$('division').value;
-$('submitVotes').disabled=true;
-const {error}=await sb.rpc('submit_individual_votes_v3',{p_division:div,p_names:names});
-if(error){msg('voteStatus','Oy kaydedilemedi: '+error.message,'bad');updateVoteCount();}
-else{
-msg('voteStatus','Beş oyun başarıyla kaydedildi. Bu e-posta ile bireysel oylamaya tekrar katılamazsın.','good');
-selected.clear();
-renderVote();
-await loadResults();
-}
-};
+$('signOut').onclick=async()=>{await sb.auth.signOut();await refreshSession();};
+
+$('girlList').onclick=e=>togglePick('girlband',e);
+$('boyList').onclick=e=>togglePick('boyband',e);
+$('girlVoteBtn').onclick=()=>submitPicks('girlband');
+$('boyVoteBtn').onclick=()=>submitPicks('boyband');
 
 $('girlChoices').onchange=e=>bandChange('girlband',e);
 $('boyChoices').onchange=e=>bandChange('boyband',e);
@@ -255,8 +345,9 @@ const el=$(target);
 const rows=data.filter(x=>x.division===div)
 .sort((a,b)=>Number(b.vote_count)-Number(a.vote_count)||String(a.contestant_name).localeCompare(String(b.contestant_name),'tr'));
 if(!rows.length){el.innerHTML='<p class="muted">Henüz bireysel oy yok.</p>';return;}
-el.innerHTML=rows.map((x,i)=>`<div class="stat-row">
+el.innerHTML=rows.map((x,i)=>`<div class="stat-row ind">
 <span class="stat-rank">${String(i+1).padStart(2,'0')}</span>
+<span class="avatar">${esc(String(x.contestant_name).charAt(0).toLocaleUpperCase('tr'))}</span>
 <span class="stat-name">${esc(x.contestant_name)}</span>
 <span class="stat-value"><b>${Number(x.vote_count)||0} oy</b>%${Number(x.percentage||0).toFixed(1)}</span>
 </div>`).join('');
@@ -269,13 +360,12 @@ const rows=data.filter(x=>x.division===div&&x.role===role)
 .sort((a,b)=>Number(b.vote_count)-Number(a.vote_count)||String(a.contestant_name).localeCompare(String(b.contestant_name),'tr'));
 const top=Number(rows[0]?.vote_count)||0;
 const leaders=top>0?rows.filter(x=>Number(x.vote_count)===top):[];
-html.push(`<div class="stat-category">${esc(role)}</div>`);
-if(!leaders.length){html.push('<div class="muted">Henüz grup oyu yok.</div>');continue;}
-leaders.forEach(x=>html.push(`<div class="stat-row">
-<span class="stat-rank">★</span>
-<span class="stat-name">${esc(x.contestant_name)}${leaders.length>1?' · Beraberlik':''}</span>
-<span class="stat-value"><b>${Number(x.vote_count)||0} seçim</b>%${Number(x.percentage||0).toFixed(1)}</span>
-</div>`));
+let body='<div class="muted">Henüz grup oyu yok.</div>';
+if(leaders.length){
+body=leaders.map(x=>`<div class="leader"><b>${esc(x.contestant_name)}</b><span>${Number(x.percentage||0).toFixed(1).replace('.',',')}% · ${Number(x.vote_count)||0} takım</span></div>`).join('')
++(leaders.length>1?'<div class="tie">Beraberlik</div>':'');
+}
+html.push(`<div class="role-block"><div class="role-title">${esc(role)}</div>${body}</div>`);
 }
 el.innerHTML=html.join('');
 }
@@ -308,16 +398,19 @@ $('menuButton').onclick=()=>$('menuPanel').classList.toggle('hidden');
 document.querySelectorAll('#menuPanel a').forEach(a=>a.onclick=()=>$('menuPanel').classList.add('hidden'));
 $('accountButton').onclick=()=>$('accountSection').scrollIntoView({behavior:'smooth'});
 $('heroVote').onclick=()=>$('voteSection').scrollIntoView({behavior:'smooth'});
-$('girlButton').onclick=()=>$('girlSection').scrollIntoView({behavior:'smooth'});
-$('boyButton').onclick=()=>$('boySection').scrollIntoView({behavior:'smooth'});
+$('howButton').onclick=()=>$('howSection').scrollIntoView({behavior:'smooth'});
 
 $('statsToggle').onclick=()=>{
 const hidden=$('statsContent').classList.toggle('hidden');
 $('statsMark').textContent=hidden?'+':'−';
 };
 
+$('girlTotal').textContent=roster.girlband.length+' kadın';
+$('boyTotal').textContent=roster.boyband.length+' erkek';
+
 sb.auth.onAuthStateChange(()=>{refreshSession();});
-renderVote();
+renderPicks('girlband');
+renderPicks('boyband');
 renderBand('girlband');
 renderBand('boyband');
 refreshSession();
@@ -325,4 +418,4 @@ loadResults();
 })();
 </script>
 </body>
-</html>
+  </html>
