@@ -36,7 +36,14 @@ h1{font-size:clamp(40px,11.6vw,86px);line-height:1.03;letter-spacing:-.06em;marg
 <div class="menu-panel hidden" id="menuPanel"><a href="#voteSection">Bireysel Oylama</a><a href="#girlSection">Girlband Oluştur</a><a href="#boySection">Boyband Oluştur</a><a href="#resultsSection">İstatistikler</a><a href="#aboutSection">Hakkımızda</a></div>
 </div></header>
 <main>
-<section class="hero" id="home"><div class="eyebrow">Season 2 · Fan Voting</div><h1>Hayalindeki grubu <span>sen belirle!</span></h1><p class="hero-copy">Favori yarışmacılarını keşfet, oylamalara katıl ve kendi ideal 5’li grubunu oluştur.</p><div class="hero-actions"><button class="primary" id="heroVote">✦ Hemen Oy Ver</button><button class="secondary" id="howButton">Nasıl Çalışır?</button></div><p class="dot-line">Bağımsız hayran topluluğu projesi</p><div class="hero-img"><img src="hero.jpg" alt="Girlband ve Boyband siluetleri"></div></section>
+<section class="hero" id="home"><div class="eyebrow">Season 2 · Fan Voting</div><h1>Hayalindeki grubu <span>sen belirle!</span></h1><p class="hero-copy">Favori yarışmacılarını keşfet, oylamalara katıl ve kendi ideal 5’li grubunu oluştur.</p>
+<div class="hero-actions">
+<button class="primary" id="heroVote">✦ Hemen Oy Ver</button>
+<button class="secondary" id="howButton">Nasıl Çalışır?</button>
+<button class="secondary" id="individualStatsButton">Bireysel Oylama İstatistikleri</button>
+<button class="secondary" id="groupStatsButton">Grup İstatistikleri</button>
+</div>
+<p class="dot-line">Bağımsız hayran topluluğu projesi</p><div class="hero-img"><img src="hero.jpg" alt="Girlband ve Boyband siluetleri"></div></section>
 <section class="section" id="howSection"><div class="kicker">NASIL ÇALIŞIR?</div><h2>Oy kullanmak çok kolay.</h2><p class="desc">Hesabını oluştur veya eski e-posta hesabınla giriş yap, bireysel oylamada favori yarışmacılarını seç. Grup kadronu ayrıca oluştur.</p><div class="legal-grid"><article class="legal-card"><h3>01 · Hesabını doğrula</h3><p>Kullanıcı adı ve şifreyle kayıt ol veya eski hesabınla e-posta kodu kullan.</p></article><article class="legal-card"><h3>02 · Favorilerini seç</h3><p>Girlband ve Boyband için istediğin 1–5 yarışmacıyı seç.</p></article><article class="legal-card"><h3>03 · Grubunu oluştur</h3><p>Girlband veya Boyband için altı rolü doldur.</p></article></div></section>
 
 <section class="section" id="accountSection">
@@ -335,6 +342,16 @@ document.querySelectorAll('#menuPanel a').forEach(a=>a.onclick=()=>$('menuPanel'
 $('accountButton').onclick=()=>$('accountSection').scrollIntoView({behavior:'smooth'});
 $('heroVote').onclick=()=>$('voteSection').scrollIntoView({behavior:'smooth'});
 $('howButton').onclick=()=>$('howSection').scrollIntoView({behavior:'smooth'});
+
+$('individualStatsButton').onclick=()=>{
+$('statsContent').classList.remove('hidden');
+$('statsMark').textContent='−';
+$('statsContent').scrollIntoView({behavior:'smooth'});
+};
+
+$('groupStatsButton').onclick=()=>{
+$('groupStatsPanel').scrollIntoView({behavior:'smooth'});
+};
 
 $('statsToggle').onclick=()=>{
 const hidden=$('statsContent').classList.toggle('hidden');
