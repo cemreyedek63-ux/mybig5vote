@@ -6,21 +6,15 @@
 <title>MyBig5Vote · Season 2</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090b0b;--panel:#141b18;--line:#303a34;--red:#d93649;--muted:#aab5ae}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;background:#111715;border-bottom:1px solid #333}.logo{font-size:26px;font-weight:800}.logo span{color:#e23b4b}
-header small{color:var(--muted)}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-button,input,select{font:inherit}button{padding:11px 14px;border:1px solid #444;border-radius:9px;background:#202724;color:#fff;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}button.active,.primary{background:var(--red);border-color:var(--red)}
-main{max-width:960px;margin:auto;padding:18px}.panel,.hero{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin:16px 0}
-h1{font-size:36px;margin:8px 0}.red{color:#e23b4b}.muted,.hint{color:var(--muted);line-height:1.5}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #303a34;flex-wrap:wrap}
-input,select{background:#202724;color:white;border:1px solid #505b54;border-radius:8px;padding:11px;width:100%;max-width:100%}
-.authgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
-.person{text-align:left;min-height:58px}.person.selected{background:#421b23;border-color:var(--red)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.notice{padding:12px;border-radius:9px;background:#202724;margin:10px 0}.bad{color:#ff9aa5}.good{color:#9be0ae}
-.small{font-size:13px}.legal{font-size:12px;color:#999;line-height:1.6;margin:26px 0}
-@media(max-width:560px){h1{font-size:29px}.authgrid{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#101416;--surface:#1b2226;--card:#252d32;--line:#39444a;--text:#f5f6f7;--muted:#aeb9bf;--red:#c85b68;--pink:#c17d9c;--blue:#6499c0;--green:#79ad8b;--gold:#d8bd83}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(193,125,156,.13),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(100,153,192,.12),transparent 32%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.55}
+header{position:relative;padding:24px max(20px,calc((100% - 1040px)/2)) 18px;background:rgba(16,20,22,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.logo{font-size:29px;font-weight:900;letter-spacing:1.8px}.logo span{color:var(--pink)}header small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:3px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}button,input,select{font:inherit}button{padding:12px 17px;border:1px solid var(--line);border-radius:12px;background:#222b30;color:var(--text);cursor:pointer;transition:transform .18s,border-color .18s,background .18s}button:hover{border-color:#84949d;transform:translateY(-1px)}button:disabled{opacity:.42;cursor:not-allowed;transform:none}button.active,.primary{background:linear-gradient(135deg,#b85e76,#96566d);border-color:#c17d9c;color:#fff;font-weight:700}
+main{max-width:1040px;margin:auto;padding:24px 20px 40px}.panel,.hero{background:linear-gradient(145deg,rgba(37,45,50,.97),rgba(27,34,38,.97));border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin:18px 0;box-shadow:0 16px 42px rgba(0,0,0,.18)}.hero{padding:clamp(26px,5vw,48px);background:linear-gradient(115deg,rgba(193,125,156,.17),transparent 52%),linear-gradient(300deg,rgba(100,153,192,.14),transparent 55%),#1b2226}.hero>p:first-child{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0 14px}.red{color:var(--pink)}h2{font-size:22px;letter-spacing:-.4px;margin:0 0 8px}h3{color:#e6c0d0;margin:22px 0 8px}.muted,.hint{color:var(--muted);line-height:1.65}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(174,185,191,.14);flex-wrap:wrap}.row:last-child{border-bottom:0}input,select{background:#151c20;color:var(--text);border:1px solid #46535a;border-radius:11px;padding:13px;width:100%;max-width:100%;outline:none}input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(193,125,156,.13)}.authgrid{display:grid;grid-template-columns:1fr auto;gap:11px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:11px}.person{text-align:left;min-height:62px;border-radius:13px;background:#20292e;border-color:#3b484f;padding:14px}.person.selected{background:rgba(193,125,156,.2);border-color:var(--pink);box-shadow:inset 0 0 0 1px rgba(193,125,156,.22)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.notice{padding:13px 15px;border-radius:12px;background:#182126;border:1px solid var(--line);margin:12px 0}.bad{color:#ff9eaa}.good{color:#9ed5ae}.small{font-size:13px}.legal{font-size:12px;color:#89969d;line-height:1.7;margin:30px 0 8px;padding:18px;border-top:1px solid var(--line)}
+#submitVotes,#saveDream{width:100%;margin-top:12px;padding:15px}#refreshResults{margin-top:15px}.panel>p{margin-top:4px}.panel .row label{color:#dce2e5;font-weight:600}
+@media(max-width:600px){header{padding:18px 16px 15px}.logo{font-size:25px}main{padding:14px 13px 28px}.panel,.hero{border-radius:16px;margin:13px 0;padding:18px}.authgrid{grid-template-columns:1fr}.authgrid button{width:100%}nav button{flex:1;padding:11px 9px;font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.person{padding:12px 10px;font-size:14px;min-height:58px}h2{font-size:20px}}
 </style>
 </head>
 <body>
