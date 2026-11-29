@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080a0b">
 <title>MyBig5Vote · Season 2</title>
+<meta name="description" content="Favori yarışmacılarını seç, oy ver ve kendi ideal Girlband ve Boyband kadronu oluştur. Bağımsız hayran oylaması.">
+<link rel="canonical" href="https://mybig5vote.com.tr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyBig5Vote">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://mybig5vote.com.tr/">
+<meta property="og:title" content="MyBig5Vote · Hayalindeki grubu sen belirle!">
+<meta property="og:description" content="Favori yarışmacılarını seç, oy ver ve kendi ideal Girlband ve Boyband kadronu oluştur.">
+<meta property="og:image" content="https://mybig5vote.com.tr/hero.jpg">
+<meta property="og:image:alt" content="MyBig5Vote Girlband ve Boyband">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MyBig5Vote · Hayalindeki grubu sen belirle!">
+<meta name="twitter:description" content="Favori yarışmacılarını seç, oy ver ve kendi ideal Girlband ve Boyband kadronu oluştur.">
+<meta name="twitter:image" content="https://mybig5vote.com.tr/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -45,7 +59,7 @@ h1{font-size:clamp(40px,11.6vw,86px);line-height:1.03;letter-spacing:-.06em;marg
 <button class="secondary" id="groupStatsButton">Grup İstatistikleri</button>
 </div>
 <p class="dot-line">Bağımsız hayran topluluğu projesi</p><div class="hero-img"><img src="hero.jpg" alt="Girlband ve Boyband siluetleri"></div></section>
-<section class="section" id="howSection"><div class="kicker">NASIL ÇALIŞIR?</div><h2>Oy kullanmak çok kolay.</h2><p class="desc">Hesabını oluştur veya eski e-posta hesabınla giriş yap, bireysel oylamada favori yarışmacılarını seç. Grup kadronu ayrıca oluştur.</p><div class="legal-grid"><article class="legal-card"><h3>01 · Hesabını doğrula</h3><p>Kullanıcı adı ve şifreyle kayıt ol veya eski hesabınla e-posta kodu kullan.</p></article><article class="legal-card"><h3>02 · Favorilerini seç</h3><p>Girlband ve Boyband için istediğin 1–5 yarışmacıyı seç.</p></article><article class="legal-card"><h3>03 · Grubunu oluştur</h3><p>Girlband veya Boyband için altı rolü doldur.</p></article></div></section>
+<section class="section" id="howSection"><div class="kicker">NASIL ÇALIŞIR?</div><h2>Oy kullanmak çok kolay.</h2><p class="desc">Hesabını oluştur veya eski e-posta hesabınla giriş yap, bireysel oylamada favori yarışmacılarını seç. Grup kadronu ayrıca oluştur.</p><div class="legal-grid"><article class="legal-card"><h3>01 · Hesabını doğrula</h3><p>Kullanıcı adı ve şifreyle kayıt ol veya eski hesabınla e-posta kodu kullan.</p></article><article class="legal-card"><h3>02 · Favorilerini seç</h3><p>Girlband ve Boyband için istediğin 1–5 yarışmacıyı seç.</p></article><article class="legal-card"><h3>03 · Grubunu oluştur</h3><p>Girlband veya Boyband için istediğin rolleri doldur.</p></article></div></section>
 
 <section class="section" id="accountSection">
 <div class="kicker">HESAP</div><h2>Topluluğa katıl.</h2>
@@ -68,8 +82,8 @@ h1{font-size:clamp(40px,11.6vw,86px);line-height:1.03;letter-spacing:-.06em;marg
 <div class="pcard boy"><img class="pphoto" src="boy.jpg" alt="Boyband"><div class="phead"><b>♂ BOYBAND</b><small id="boyTotal"></small></div><p class="pdesc">İstediğin 1–5 erkek yarışmacıyı seç.</p><div class="picklist" id="boyList"></div><div class="pcount" id="boyCount">0/5 seçildi</div><button class="primary pvote" id="boyVoteBtn" disabled>Onayla</button><div id="boyVoteStatus" class="notice"></div></div>
 </div><p class="note">5 kişi seçmek zorunlu değildir. Daha az kişi seçebilirsin. Girlband ve Boyband oyları birbirinden bağımsızdır.</p></section>
 
-<section class="section" id="girlSection"><div class="kicker">GIRLBAND</div><h2>Girlband Oluştur.</h2><p class="desc">Altı pozisyon için altı farklı yarışmacı seç.</p><div class="panel"><div id="girlChoices" class="role-grid"></div><div id="girlStatus" class="notice">Grubunu oluşturmak için giriş yap.</div><button id="saveGirl" class="primary wide" disabled>Girlband'imi kaydet</button></div></section>
-<section class="section" id="boySection"><div class="kicker">BOYBAND</div><h2>Boyband Oluştur.</h2><p class="desc">Altı pozisyon için altı farklı yarışmacı seç.</p><div class="panel"><div id="boyChoices" class="role-grid"></div><div id="boyStatus" class="notice">Grubunu oluşturmak için giriş yap.</div><button id="saveBoy" class="primary wide" disabled>Boyband'imi kaydet</button></div></section>
+<section class="section" id="girlSection"><div class="kicker">GIRLBAND</div><h2>Girlband Oluştur.</h2><p class="desc">İstediğin pozisyonları doldur, hepsini seçmek zorunda değilsin. Her pozisyon için farklı bir yarışmacı seç.</p><div class="panel"><div id="girlChoices" class="role-grid"></div><div id="girlStatus" class="notice">Grubunu oluşturmak için giriş yap.</div><button id="saveGirl" class="primary wide" disabled>Girlband'imi kaydet</button></div></section>
+<section class="section" id="boySection"><div class="kicker">BOYBAND</div><h2>Boyband Oluştur.</h2><p class="desc">İstediğin pozisyonları doldur, hepsini seçmek zorunda değilsin. Her pozisyon için farklı bir yarışmacı seç.</p><div class="panel"><div id="boyChoices" class="role-grid"></div><div id="boyStatus" class="notice">Grubunu oluşturmak için giriş yap.</div><button id="saveBoy" class="primary wide" disabled>Boyband'imi kaydet</button></div></section>
 
 <section class="section" id="resultsSection"><div class="kicker">TOPLULUK İSTATİSTİKLERİ</div><h2>Oyların nabzı.</h2><p class="desc">Bireysel oylamada yarışmacıların toplam oyları; grup oylamasında ise her pozisyonun en çok seçilen ismi gösterilir.</p>
 <button class="stats-toggle" id="statsToggle"><span><strong>CANLI İSTATİSTİKLER</strong>Bireysel oylama sonuçlarını göster</span><b id="statsMark">−</b></button>
@@ -201,7 +215,7 @@ validateBand(div);
 function validateBand(div){
 const data=div==='girlband'?girlPicks:boyPicks;
 const vals=Object.values(data).filter(Boolean);
-$(div==='girlband'?'saveGirl':'saveBoy').disabled=!session||!roles.every(r=>data[r])||new Set(vals).size!==6;
+$(div==='girlband'?'saveGirl':'saveBoy').disabled=!session||vals.length<1||new Set(vals).size!==vals.length;
 }
 
 async function saveBand(div){
@@ -209,7 +223,9 @@ if(!session){msg(div==='girlband'?'girlStatus':'boyStatus','Önce giriş yap.','
 const data=div==='girlband'?girlPicks:boyPicks;
 const button=$(div==='girlband'?'saveGirl':'saveBoy');
 button.disabled=true;
-const {error}=await sb.rpc('save_big5_dream_group_v2',{p_division:div,p_members:data});
+const members={};
+roles.forEach(r=>{if(data[r])members[r]=data[r];});
+const {error}=await sb.rpc('save_big5_dream_group_v2',{p_division:div,p_members:members});
 if(error)msg(div==='girlband'?'girlStatus':'boyStatus','Kaydedilemedi: '+error.message,'bad');
 else{msg(div==='girlband'?'girlStatus':'boyStatus','Grubun başarıyla kaydedildi.','good');await loadResults();}
 validateBand(div);
@@ -427,4 +443,4 @@ loadResults();
 })();
 </script>
 </body>
-</html>
+  </html>
