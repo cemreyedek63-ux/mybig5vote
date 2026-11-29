@@ -361,67 +361,67 @@ html.push(`<div class="role-block"><div class="role-title">${esc(role)}</div>${b
 el.innerHTML=html.join('');
 }
 
-/* DÜZELTİLMİŞ İSTATİSTİK YÜKLEME */
-let resultsLoading = false;
+/* İSTATİSTİK YÜKLEME: doğrudan fetch + tarayıcı önbelleği + otomatik yeniden deneme */
+let resultsLoading=false;
+const CACHE_KEY='b5v_results_v1';
+const readCache=()=>{try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'null');}catch(e){return null;}};
+const writeCache=o=>{try{localStorage.setItem(CACHE_KEY,JSON.stringify(o));}catch(e){}};
+
+async function rpcFetch(name){
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),20000);
+  try{
+    const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{
+      method:'POST',
+      headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},
+      body:'{}',
+      signal:ctrl.signal
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const d=await res.json();
+    return Array.isArray(d)?d:[];
+  }finally{clearTimeout(timer);}
+}
+
+function paint(ind,dream){
+  renderIndividualStats('girlband',ind,'girlResults');
+  renderIndividualStats('boyband',ind,'boyResults');
+  renderDreamStats('girlband',dream,'girlDreamResults');
+  renderDreamStats('boyband',dream,'boyDreamResults');
+}
 
 async function loadResults(){
-  const button = $('refreshResults');
-  if(resultsLoading) return;
-  resultsLoading = true;
-
-  if(button){
-    button.disabled = true;
-    button.textContent = 'Yenileniyor…';
-    button.setAttribute('aria-busy','true');
-  }
-
-  const withTimeout = (request,label) => Promise.race([
-    request,
-    new Promise((_,reject) => setTimeout(
-      () => reject(new Error(label+' isteği 12 saniyede yanıt vermedi.')),
-      12000
-    ))
-  ]);
-
+  if(resultsLoading)return;
+  resultsLoading=true;
+  const button=$('refreshResults');
+  if(button){button.disabled=true;button.textContent='Yenileniyor…';}
+  const cached=readCache();
+  if(cached)paint(cached.ind,cached.dream);
   try{
-    try{
-      const individual = await withTimeout(
-        sb.rpc('get_public_individual_results_v3'),
-        'Bireysel sonuç'
-      );
-      if(individual.error) throw new Error(individual.error.message);
-      const rows = Array.isArray(individual.data) ? individual.data : [];
-      renderIndividualStats('girlband',rows,'girlResults');
-      renderIndividualStats('boyband',rows,'boyResults');
-    }catch(error){
-      console.error('Bireysel sonuçlar yüklenemedi:',error);
-      const message = 'Bireysel sonuçlar yüklenemedi: '+(error.message||'Bağlantı hatası');
-      $('girlResults').textContent = message;
-      $('boyResults').textContent = message;
+    let ind,dream;
+    for(let attempt=0;attempt<2;attempt++){
+      try{
+        [ind,dream]=await Promise.all([
+          rpcFetch('get_public_individual_results_v3'),
+          rpcFetch('get_public_dream_group_results_v2')
+        ]);
+        break;
+      }catch(e){
+        if(attempt===1)throw e;
+        await new Promise(r=>setTimeout(r,3000));
+      }
     }
-
-    try{
-      const dream = await withTimeout(
-        sb.rpc('get_public_dream_group_results_v2'),
-        'Grup sonuç'
-      );
-      if(dream.error) throw new Error(dream.error.message);
-      const rows = Array.isArray(dream.data) ? dream.data : [];
-      renderDreamStats('girlband',rows,'girlDreamResults');
-      renderDreamStats('boyband',rows,'boyDreamResults');
-    }catch(error){
-      console.error('Grup sonuçları yüklenemedi:',error);
-      const message = 'Grup sonuçları yüklenemedi: '+(error.message||'Bağlantı hatası');
-      $('girlDreamResults').textContent = message;
-      $('boyDreamResults').textContent = message;
+    paint(ind,dream);
+    writeCache({ind,dream,t:Date.now()});
+  }catch(error){
+    console.error('Sonuçlar yüklenemedi:',error);
+    if(!cached){
+      const m='Sonuçlar şu an yüklenemedi, lütfen biraz sonra tekrar dene.';
+      ['girlResults','boyResults','girlDreamResults','boyDreamResults'].forEach(id=>$(id).textContent=m);
     }
   }finally{
-    resultsLoading = false;
-    if(button){
-      button.disabled = false;
-      button.textContent = 'Sonuçları yenile';
-      button.removeAttribute('aria-busy');
-    }
+    resultsLoading=false;
+    if(button){button.disabled=false;button.textContent='Sonuçları yenile';}
   }
 }
 
