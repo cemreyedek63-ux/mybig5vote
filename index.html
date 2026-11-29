@@ -78,9 +78,9 @@ h1{font-size:clamp(40px,11.6vw,86px);line-height:1.03;letter-spacing:-.06em;marg
 </div></section>
 
 <section class="section" id="voteSection"><div class="kicker">Bireysel Destek</div><h2>Bireysel Oylama</h2><div class="pgrid">
-<div class="pcard"><img class="pphoto" src="girl.jpg" alt="Girlband"><div class="phead"><b>♀ GIRLBAND</b><small id="girlTotal"></small></div><p class="pdesc">İstediğin 1–5 kadın yarışmacıyı seç.</p><div class="picklist" id="girlList"></div><div class="pcount" id="girlCount">0/5 seçildi</div><button class="primary pvote" id="girlVoteBtn" disabled>Onayla</button><div id="girlVoteStatus" class="notice"></div></div>
-<div class="pcard boy"><img class="pphoto" src="boy.jpg" alt="Boyband"><div class="phead"><b>♂ BOYBAND</b><small id="boyTotal"></small></div><p class="pdesc">İstediğin 1–5 erkek yarışmacıyı seç.</p><div class="picklist" id="boyList"></div><div class="pcount" id="boyCount">0/5 seçildi</div><button class="primary pvote" id="boyVoteBtn" disabled>Onayla</button><div id="boyVoteStatus" class="notice"></div></div>
-</div><p class="note">5 kişi seçmek zorunlu değildir. Daha az kişi seçebilirsin. Girlband ve Boyband oyları birbirinden bağımsızdır.</p></section>
+<div class="pcard"><img class="pphoto" src="girl.jpg" alt="Girlband"><div class="phead"><b>♀ GIRLBAND</b><small id="girlTotal"></small></div><p class="pdesc">Tam 5 kadın yarışmacı seçmelisin.</p><div class="picklist" id="girlList"></div><div class="pcount" id="girlCount">0/5 seçildi</div><button class="primary pvote" id="girlVoteBtn" disabled>Onayla</button><div id="girlVoteStatus" class="notice"></div></div>
+<div class="pcard boy"><img class="pphoto" src="boy.jpg" alt="Boyband"><div class="phead"><b>♂ BOYBAND</b><small id="boyTotal"></small></div><p class="pdesc">Tam 5 erkek yarışmacı seçmelisin.</p><div class="picklist" id="boyList"></div><div class="pcount" id="boyCount">0/5 seçildi</div><button class="primary pvote" id="boyVoteBtn" disabled>Onayla</button><div id="boyVoteStatus" class="notice"></div></div>
+</div><p class="note">Oy kullanmak için her bölümde tam 5 farklı yarışmacı seçmelisin. Girlband ve Boyband oyları birbirinden bağımsızdır.</p></section>
 
 <section class="section" id="girlSection"><div class="kicker">GIRLBAND</div><h2>Girlband Oluştur.</h2><p class="desc">İstediğin pozisyonları doldur, hepsini seçmek zorunda değilsin. Her pozisyon için farklı bir yarışmacı seç.</p><div class="panel"><div id="girlChoices" class="role-grid"></div><div id="girlStatus" class="notice">Grubunu oluşturmak için giriş yap.</div><button id="saveGirl" class="primary wide" disabled>Girlband'imi kaydet</button></div></section>
 <section class="section" id="boySection"><div class="kicker">BOYBAND</div><h2>Boyband Oluştur.</h2><p class="desc">İstediğin pozisyonları doldur, hepsini seçmek zorunda değilsin. Her pozisyon için farklı bir yarışmacı seç.</p><div class="panel"><div id="boyChoices" class="role-grid"></div><div id="boyStatus" class="notice">Grubunu oluşturmak için giriş yap.</div><button id="saveBoy" class="primary wide" disabled>Boyband'imi kaydet</button></div></section>
@@ -98,10 +98,8 @@ h1{font-size:clamp(40px,11.6vw,86px);line-height:1.03;letter-spacing:-.06em;marg
 <button class="modal-close secondary" id="privacyClose" aria-label="Kapat">✕</button>
 <h2 id="privacyTitle">Gizlilik Politikası</h2>
 <p class="modal-date">Son güncelleme: 29 Kasım 2026</p>
-
 <h3>1. Platform hakkında</h3>
 <p>MyBig5Vote, hayranlar tarafından oluşturulmuş bağımsız bir oylama projesidir. İlgili yarışmanın, yapım şirketinin, yayıncının veya organizatörün resmî sitesi değildir ve onlarla bağlantısı yoktur.</p>
-
 <h3>2. Hangi verileri işliyoruz?</h3>
 <ul>
 <li><b>Hesap bilgileri:</b> Kayıt olurken seçtiğin kullanıcı adı ve şifre. Şifren düz metin olarak saklanmaz.</li>
@@ -111,7 +109,6 @@ h1{font-size:clamp(40px,11.6vw,86px);line-height:1.03;letter-spacing:-.06em;marg
 <li><b>Teknik kayıtlar:</b> Barındırma ve altyapı sağlayıcılarının güvenlik ve performans amacıyla otomatik tuttuğu kayıtlar (IP adresi, tarayıcı türü, erişim zamanı gibi).</li>
 </ul>
 <p>Ad, soyad, telefon numarası gibi bilgiler istenmez.</p>
-
 <h3>3. Verileri neden kullanıyoruz?</h3>
 <ul>
 <li>Hesabını oluşturmak ve girişini sağlamak</li>
@@ -120,22 +117,16 @@ h1{font-size:clamp(40px,11.6vw,86px);line-height:1.03;letter-spacing:-.06em;marg
 <li>Sitenin güvenliğini ve çalışmasını sağlamak</li>
 </ul>
 <p>Verilerin satılmaz, reklam için kullanılmaz ve pazarlama amacıyla üçüncü taraflarla paylaşılmaz.</p>
-
 <h3>4. Herkese açık olanlar</h3>
 <p>Sonuç sayfalarında yalnızca yarışmacı adları, toplam oy sayıları ve yüzdeler gösterilir. Kullanıcı adın, e-posta adresin ve kimin kime oy verdiği herkese açık yayınlanmaz.</p>
-
 <h3>5. Hizmet sağlayıcılar ve yurt dışı aktarım</h3>
 <p>Site şu üçüncü taraf hizmetlerden yararlanır: veri tabanı ve kimlik doğrulama için Supabase, barındırma için Vercel, yazı tipi için Google Fonts, yazılım kütüphanesi için jsDelivr. Bu sağlayıcılar Türkiye dışında olabilir; dolayısıyla verilerin yurt dışında işlenebilir. Siteyi kullanarak bu aktarımı kabul etmiş olursun. Sağlayıcıların kendi gizlilik politikaları da geçerlidir.</p>
-
 <h3>6. Çerezler ve tarayıcı depolaması</h3>
 <p>Giriş oturumunu açık tutmak için tarayıcının yerel depolaması kullanılır. Reklam veya izleme amaçlı çerez kullanılmaz. Çıkış yaparak veya tarayıcı verilerini temizleyerek bunu silebilirsin.</p>
-
 <h3>7. Saklama süresi</h3>
 <p>Hesap ve oy verileri, oylama sürdüğü ve sen silinmesini istemediğin sürece saklanır.</p>
-
 <h3>8. Hakların ve iletişim</h3>
 <p>6698 sayılı KVKK kapsamında; verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silinmesini isteme ve itiraz etme haklarına sahipsin. Hesabının ve oylarının silinmesi dahil tüm talepler için: <a href="mailto:iletisimmyvote@gmail.com">iletisimmyvote@gmail.com</a></p>
-
 <h3>9. Değişiklikler</h3>
 <p>Bu politika güncellenebilir. Güncel sürüm her zaman bu pencerede yayımlanır.</p>
 </div>
@@ -169,7 +160,7 @@ updatePick(div);
 function updatePick(div){
 const i=ids[div],n=picks[div].size;
 $(i.count).textContent=n+'/5 seçildi';
-$(i.btn).disabled=!session||n<1||n>5;
+$(i.btn).disabled=!session||n!==5;
 if(!session){if(!$(i.st).textContent)msg(i.st,loginHint);}
 else if($(i.st).textContent===loginHint)msg(i.st,'');
 }
@@ -192,7 +183,7 @@ async function submitPicks(div){
 const i=ids[div];
 if(!session){msg(i.st,'Önce giriş yap.','bad');return;}
 const names=[...picks[div]];
-if(names.length<1||names.length>5)return;
+if(names.length!==5){msg(i.st,'Oy vermek için tam 5 farklı yarışmacı seçmelisin.','bad');updatePick(div);return;}
 $(i.btn).disabled=true;
 const {error}=await sb.rpc('submit_individual_votes_v3',{p_division:div,p_names:names});
 if(error){msg(i.st,'Oy kaydedilemedi: '+error.message,'bad');updatePick(div);}
@@ -268,7 +259,6 @@ async function usernameAuth(action){
 const username=$('username').value.trim();
 const password=$('password').value;
 const confirmPassword=$('confirmPassword').value;
-
 if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){
 msg('authStatus','Kullanıcı adı 3–20 karakter olmalı. Yalnızca harf, rakam ve alt çizgi kullanabilirsin.','bad');
 return;
@@ -281,24 +271,17 @@ if(action==='signup'&&password!==confirmPassword){
 msg('authStatus','Şifreler birbiriyle eşleşmiyor.','bad');
 return;
 }
-
 const signupButton=$('signupButton');
 const loginButton=$('loginButton');
 signupButton.disabled=true;
 loginButton.disabled=true;
-
 try{
-const {data,error}=await sb.functions.invoke('username-auth',{
-body:{action,username,password}
-});
+const {data,error}=await sb.functions.invoke('username-auth',{body:{action,username,password}});
 if(error)throw error;
 if(!data?.session?.access_token||!data?.session?.refresh_token){
 throw new Error(data?.error||'Oturum bilgileri alınamadı.');
 }
-const {error:sessionError}=await sb.auth.setSession({
-access_token:data.session.access_token,
-refresh_token:data.session.refresh_token
-});
+const {error:sessionError}=await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
 if(sessionError)throw sessionError;
 await refreshSession();
 msg('authStatus',action==='signup'?'Hesabın oluşturuldu ve giriş yapıldı.':'Giriş başarılı.','good');
@@ -443,4 +426,4 @@ loadResults();
 })();
 </script>
 </body>
-  </html>
+                                                                                                                                          </html>
