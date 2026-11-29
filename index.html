@@ -361,6 +361,7 @@ html.push(`<div class="role-block"><div class="role-title">${esc(role)}</div>${b
 el.innerHTML=html.join('');
 }
 
+/* DÜZELTİLMİŞ İSTATİSTİK YÜKLEME */
 let resultsLoading = false;
 
 async function loadResults(){
@@ -374,30 +375,46 @@ async function loadResults(){
     button.setAttribute('aria-busy','true');
   }
 
+  const withTimeout = (request,label) => Promise.race([
+    request,
+    new Promise((_,reject) => setTimeout(
+      () => reject(new Error(label+' isteği 12 saniyede yanıt vermedi.')),
+      12000
+    ))
+  ]);
+
   try{
-    const [individual,dream] = await Promise.all([
-      sb.rpc('get_public_individual_results_v3'),
-      sb.rpc('get_public_dream_group_results_v2')
-    ]);
+    try{
+      const individual = await withTimeout(
+        sb.rpc('get_public_individual_results_v3'),
+        'Bireysel sonuç'
+      );
+      if(individual.error) throw new Error(individual.error.message);
+      const rows = Array.isArray(individual.data) ? individual.data : [];
+      renderIndividualStats('girlband',rows,'girlResults');
+      renderIndividualStats('boyband',rows,'boyResults');
+    }catch(error){
+      console.error('Bireysel sonuçlar yüklenemedi:',error);
+      const message = 'Bireysel sonuçlar yüklenemedi: '+(error.message||'Bağlantı hatası');
+      $('girlResults').textContent = message;
+      $('boyResults').textContent = message;
+    }
 
-    if(individual.error) throw new Error('Bireysel sonuçlar: '+individual.error.message);
-    if(dream.error) throw new Error('Grup sonuçları: '+dream.error.message);
-
-    const individualRows = Array.isArray(individual.data) ? individual.data : [];
-    const dreamRows = Array.isArray(dream.data) ? dream.data : [];
-
-    renderIndividualStats('girlband',individualRows,'girlResults');
-    renderIndividualStats('boyband',individualRows,'boyResults');
-    renderDreamStats('girlband',dreamRows,'girlDreamResults');
-    renderDreamStats('boyband',dreamRows,'boyDreamResults');
-
-  }catch(error){
-    console.error('Sonuçları yenileme hatası:',error);
-    const message = 'Sonuçlar yenilenemedi. '+(error?.message || 'Bağlantını kontrol edip tekrar dene.');
-    ['girlResults','boyResults','girlDreamResults','boyDreamResults'].forEach(id=>{
-      const el = $(id);
-      if(el) el.textContent = message;
-    });
+    try{
+      const dream = await withTimeout(
+        sb.rpc('get_public_dream_group_results_v2'),
+        'Grup sonuç'
+      );
+      if(dream.error) throw new Error(dream.error.message);
+      const rows = Array.isArray(dream.data) ? dream.data : [];
+      renderDreamStats('girlband',rows,'girlDreamResults');
+      renderDreamStats('boyband',rows,'boyDreamResults');
+    }catch(error){
+      console.error('Grup sonuçları yüklenemedi:',error);
+      const message = 'Grup sonuçları yüklenemedi: '+(error.message||'Bağlantı hatası');
+      $('girlDreamResults').textContent = message;
+      $('boyDreamResults').textContent = message;
+    }
   }finally{
     resultsLoading = false;
     if(button){
