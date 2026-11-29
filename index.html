@@ -361,30 +361,58 @@ html.push(`<div class="role-block"><div class="role-title">${esc(role)}</div>${b
 el.innerHTML=html.join('');
 }
 
+let resultsLoading = false;
+
 async function loadResults(){
-const [individual,dream]=await Promise.all([
-sb.rpc('get_public_individual_results_v3'),
-sb.rpc('get_public_dream_group_results_v2')
-]);
-if(individual.error){
-$('girlResults').textContent='Sonuçlar yüklenemedi: '+individual.error.message;
-$('boyResults').textContent='Sonuçlar yüklenemedi: '+individual.error.message;
-}else{
-const rows=individual.data||[];
-renderIndividualStats('girlband',rows,'girlResults');
-renderIndividualStats('boyband',rows,'boyResults');
-}
-if(dream.error){
-$('girlDreamResults').textContent='Sonuçlar yüklenemedi: '+dream.error.message;
-$('boyDreamResults').textContent='Sonuçlar yüklenemedi: '+dream.error.message;
-}else{
-const rows=dream.data||[];
-renderDreamStats('girlband',rows,'girlDreamResults');
-renderDreamStats('boyband',rows,'boyDreamResults');
-}
+  const button = $('refreshResults');
+  if(resultsLoading) return;
+  resultsLoading = true;
+
+  if(button){
+    button.disabled = true;
+    button.textContent = 'Yenileniyor…';
+    button.setAttribute('aria-busy','true');
+  }
+
+  try{
+    const [individual,dream] = await Promise.all([
+      sb.rpc('get_public_individual_results_v3'),
+      sb.rpc('get_public_dream_group_results_v2')
+    ]);
+
+    if(individual.error) throw new Error('Bireysel sonuçlar: '+individual.error.message);
+    if(dream.error) throw new Error('Grup sonuçları: '+dream.error.message);
+
+    const individualRows = Array.isArray(individual.data) ? individual.data : [];
+    const dreamRows = Array.isArray(dream.data) ? dream.data : [];
+
+    renderIndividualStats('girlband',individualRows,'girlResults');
+    renderIndividualStats('boyband',individualRows,'boyResults');
+    renderDreamStats('girlband',dreamRows,'girlDreamResults');
+    renderDreamStats('boyband',dreamRows,'boyDreamResults');
+
+  }catch(error){
+    console.error('Sonuçları yenileme hatası:',error);
+    const message = 'Sonuçlar yenilenemedi. '+(error?.message || 'Bağlantını kontrol edip tekrar dene.');
+    ['girlResults','boyResults','girlDreamResults','boyDreamResults'].forEach(id=>{
+      const el = $(id);
+      if(el) el.textContent = message;
+    });
+  }finally{
+    resultsLoading = false;
+    if(button){
+      button.disabled = false;
+      button.textContent = 'Sonuçları yenile';
+      button.removeAttribute('aria-busy');
+    }
+  }
 }
 
-$('refreshResults').onclick=loadResults;
+$('refreshResults').addEventListener('click',function(event){
+  event.preventDefault();
+  loadResults();
+});
+
 $('menuButton').onclick=()=>$('menuPanel').classList.toggle('hidden');
 document.querySelectorAll('#menuPanel a').forEach(a=>a.onclick=()=>$('menuPanel').classList.add('hidden'));
 $('accountButton').onclick=()=>$('accountSection').scrollIntoView({behavior:'smooth'});
@@ -426,4 +454,4 @@ loadResults();
 })();
 </script>
 </body>
-                                                                                                                                          </html>
+</html>
