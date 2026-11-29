@@ -288,7 +288,14 @@ msg('authStatus',action==='signup'?'Hesabın oluşturuldu ve giriş yapıldı.':
 $('password').value='';
 $('confirmPassword').value='';
 }catch(error){
-msg('authStatus',error.message||'İşlem başarısız oldu.','bad');
+let text=error.message||'İşlem başarısız oldu.';
+try{
+if(error.context&&typeof error.context.json==='function'){
+const body=await error.context.json();
+if(body&&body.error)text=body.error;
+}
+}catch(e){}
+msg('authStatus',text,'bad');
 }finally{
 signupButton.disabled=false;
 loginButton.disabled=false;
