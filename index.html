@@ -1,49 +1,49 @@
 <!DOCTYPE html>
 <html lang="tr">
-<başlık>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>MyBig5Vote | 2. Sezon Arşivi</title>
-<meta name="description" content="MyBig5Vote 2. Sezon bağımsız hayranların katılımıyla arşivi.">
+<title>MyBig5Vote | Season 2 Arşivi</title>
+<meta name="description" content="MyBig5Vote Season 2 bağımsız hayran oylaması arşivi.">
 
 <style>
-:kök {
---satır:#38232a;
+:root {
+--line:#38232a;
 --pink:#e2a2ad;
---metin:#f7f2f3;
---sessiz:#aaa0a3;
+--text:#f7f2f3;
+--muted:#aaa0a3;
 }
-*{kutu-boyutlandırma:kenar-kutusu}
-html{kaydırma-davranışı:pürüzsüz}
-vücut{
-kenar boşluğu:0;
-arka plan:radyal-eğim(ellips %50 %0, #35151d %0, #100c0e %40, #090909 %78);
-renk:var(--metin);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% 0%,#35151d 0%,#100c0e 40%,#090909 78%);
+color:var(--text);
 font-family:Arial,Helvetica,sans-serif;
-satır yüksekliği: 1,6;
+line-height:1.6;
 }
-başlık{
-konum:yapışkan;üst:0;z-indeksi:5;
-arka plan:rgba(10,9,10,.94);
-border-bottom:1px katı var(--line);
-arka plan filtresi: bulanıklaştırma(12px);
+header{
+position:sticky;top:0;z-index:5;
+background:rgba(10,9,10,.94);
+border-bottom:1px solid var(--line);
+backdrop-filter:blur(12px);
 }
 .nav{
-maksimum genişlik: 1100 piksel; kenar boşluğu: otomatik; dolgu: 17 piksel 20 piksel;
+max-width:1100px;margin:auto;padding:17px 20px;
 display:flex;justify-content:space-between;align-items:center;gap:12px;
 }
 .logo{font-size:21px;font-weight:900;letter-spacing:1px}
 .logo span{color:#b83d52}
 .nav a{color:var(--pink);text-decoration:none;font-size:13px;margin-left:14px}
-ana{maksimum genişlik:1050px;margin:otomatik;dolgu:25px 20px 60px}
-.hero{metin hizalaması:ortalanmış;dolgu:65px 15px 55px}
+main{max-width:1050px;margin:auto;padding:25px 20px 60px}
+.hero{text-align:center;padding:65px 15px 55px}
 .eyebrow{color:var(--pink);letter-spacing:4px;font-size:11px;font-weight:bold}
 h1{font-size:clamp(38px,9vw,68px);line-height:1.08;margin:20px 0;letter-spacing:-2px}
 h1 span{color:#d14d63}
-.hero p{maksimum genişlik: 650 piksel; kenar boşluğu: 0 otomatik; renk: #c0b5b8; yazı tipi boyutu: 15 piksel}
-.fan-etiketi{
+.hero p{max-width:650px;margin:0 auto;color:#c0b5b8;font-size:15px}
+.fan-label{
 display:inline-block;margin-top:27px;padding:9px 17px;
 border:1px solid #80404d;border-radius:30px;color:#e7b3bc;
 font-size:10px;letter-spacing:2px;font-weight:bold;
@@ -53,56 +53,56 @@ font-size:10px;letter-spacing:2px;font-weight:bold;
 h2{font-size:clamp(25px,6vw,36px);margin:7px 0 8px}
 .desc{color:var(--muted);font-size:14px;margin:0 0 22px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.kart{
-arka plan:doğrusal-eğim(145 derece,#1b1417,#100e0f);
+.card{
+background:linear-gradient(145deg,#1b1417,#100e0f);
 border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0;
 }
 .card h3{margin:0 0 15px;color:var(--pink);font-size:16px}
 .card.boy h3{color:#9cc9e8}
 .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.özet{
-metin hizalaması:ortala;arka plan:#171214;kenarlık:1px düz değişken(--çizgi);
+.summary{
+text-align:center;background:#171214;border:1px solid var(--line);
 border-radius:16px;padding:20px 8px;
 }
 .summary strong{display:block;color:#e7a6b1;font-size:27px}
 .summary span{color:var(--muted);font-size:11px}
-.sonuç-satırı{
+.result-row{
 display:grid;grid-template-columns:30px 1fr auto;align-items:center;
-boşluk:9px;arka plan:#21191c;kenarlık:1px düz #38262c;
+gap:9px;background:#21191c;border:1px solid #38262c;
 border-radius:12px;padding:11px;margin:8px 0;
 }
 .rank{color:#e17a8d;font-weight:900}
-.erkek .sıralama{renk:#9cc9e8}
+.boy .rank{color:#9cc9e8}
 .person{min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:bold}
 .score{text-align:right;white-space:nowrap;font-size:11px;color:var(--muted)}
 .score strong{display:block;color:white;font-size:14px}
 .role{border-top:1px solid #38262c;padding:13px 0 5px}
-.rol:ilk-çocuk{üst-sınır:0}
+.role:first-child{border-top:0}
 .role-name{color:#c9a0a8;font-size:12px;font-weight:bold;letter-spacing:1px;margin-bottom:8px}
 .leader{background:#21191c;border-radius:10px;padding:11px;margin:6px 0}
-.lider strong{display:block;font-size:14px}
+.leader strong{display:block;font-size:14px}
 .leader span{color:#e4a0ad;font-size:12px}
-.erkek .lider span{color:#9cc9e8}
+.boy .leader span{color:#9cc9e8}
 .empty,.loading{color:var(--muted);font-size:13px;padding:12px 0}
 .about-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .about{background:#151214;border:1px solid var(--line);border-radius:15px;padding:17px}
-.hakkında h3{font-size:14px;color:var(--pink);margin:0 0 7px}
-.hakkında p{color:var(--muted);font-size:12px;margin:0}
-.fark etme{
-renk:#c5b8bb;arka plan:#171214;kenarlık:1px düz değişken(--çizgi);
-dolgu:17px;kenar yarıçapı:14px;yazı tipi boyutu:13px;
+.about h3{font-size:14px;color:var(--pink);margin:0 0 7px}
+.about p{color:var(--muted);font-size:12px;margin:0}
+.notice{
+color:#c5b8bb;background:#171214;border:1px solid var(--line);
+padding:17px;border-radius:14px;font-size:13px;
 }
-altbilgi{
+footer{
 border-top:1px solid var(--line);padding:30px 10px;
-metin hizalaması:ortala;renk:#81777a;yazı boyutu:11px;
+text-align:center;color:#81777a;font-size:11px;
 }
-altbilgi güçlü{renk:#d9a0aa}
+footer strong{color:#d9a0aa}
 @media(max-width:650px){
-ana{sol dolgu:15px;sağ dolgu:15px}
+main{padding-left:15px;padding-right:15px}
 .grid,.about-grid{grid-template-columns:1fr}
 .summary-grid{gap:7px}
 .summary{padding:15px 5px}
-.özet strong{font-size:22px}
+.summary strong{font-size:22px}
 .summary span{font-size:10px}
 .nav a{font-size:11px;margin-left:7px}
 }
@@ -110,9 +110,9 @@ ana{sol dolgu:15px;sağ dolgu:15px}
 </head>
 
 <body>
-<başlık>
+<header>
 <div class="nav">
-<div class="logo">MYBIG5<span>OY VER</span></div>
+<div class="logo">MYBIG5<span>VOTE</span></div>
 <nav>
 <a href="#individual">Bireysel</a>
 <a href="#groups">Grup</a>
@@ -121,27 +121,27 @@ ana{sol dolgu:15px;sağ dolgu:15px}
 </div>
 </header>
 
-<ana>
+<main>
 <section class="hero">
-<div class="eyebrow">MYBIG5VOTE · HAYRAN ARŞİVİ</div>
-<h1>SEZON 2 <span>TAMAMLANDI</span></h1>
+<div class="eyebrow">MYBIG5VOTE · FAN ARCHIVE</div>
+<h1>SEASON 2 <span>TAMAMLANDI</span></h1>
 <p>
-MyBig5Vote 2. Sezon yolculuğu sona erdi.
+MyBig5Vote Season 2 yolculuğu sona erdi.
 Bu sezon oy kullanan, destek veren ve topluluğumuzun
 bir parçası olan herkese teşekkür ederiz.
 </p>
-<div class="fan-label">BAĞIMSIZ TARAFTAR OYLAMA PROJESİ</div>
+<div class="fan-label">INDEPENDENT FAN VOTING PROJECT</div>
 </section>
 
 <section class="section">
-<div class="kicker">2. SEZON</div>
+<div class="kicker">SEASON 2</div>
 <h2>Genel Sonuçlar</h2>
-<p class="desc">Bireysel olarak tamamlanan ve grup oylamalarının genel özeti.</p>
+<p class="desc">Tamamlanan bireysel ve grup oylamalarının genel özeti.</p>
 
 <div class="summary-grid">
 <div class="summary">
 <strong id="totalIndividual">—</strong>
-Bireysel oy
+<span>Bireysel oy</span>
 </div>
 <div class="summary">
 <strong id="totalGroup">—</strong>
@@ -152,9 +152,9 @@ Bireysel oy
 </section>
 
 <section class="section" id="individual">
-<div class="kicker">BİREYSEL OYLAMA</div>
+<div class="kicker">INDIVIDUAL VOTING</div>
 <h2>Bireysel Oylama Sonuçları</h2>
-<p class="desc">Kadın ve erkek katılımcıların aldığı toplam oylar ve yüzdeler.</p>
+<p class="desc">Kadın ve erkek yarışmacıların aldığı toplam oylar ve yüzdeler.</p>
 <div class="grid">
 <div class="card">
 <h3>♀ GIRLBAND · BİREYSEL</h3>
@@ -168,128 +168,128 @@ Bireysel oy
 </section>
 
 <section class="section" id="groups">
-<div class="kicker">HAYAL GRUBU OYLAMASI</div>
+<div class="kicker">DREAM GROUP VOTING</div>
 <h2>Grup Oylaması İstatistikleri</h2>
-<p class="desc">Herkesin sevdiği en çok tercih edilen katılımcılar. Eşit oy alan liderler birlikte verilir.</p>
+<p class="desc">Her pozisyonda en çok tercih edilen yarışmacılar. Eşit oy alan liderler birlikte gösterilir.</p>
 <div class="grid">
 <div class="card">
-<h3>♀ KIZ GRUBU</h3>
+<h3>♀ GIRLBAND · GRUP</h3>
 <div id="girlDreamResults" class="loading">Sonuçlar yükleniyor…</div>
 </div>
 <div class="card boy">
-<h3>♂ ERKEK GRUBU · GRUP</h3>
+<h3>♂ BOYBAND · GRUP</h3>
 <div id="boyDreamResults" class="loading">Sonuçlar yükleniyor…</div>
 </div>
 </div>
 </section>
 
 <section class="section" id="about">
-<div class="kicker">MYBIG5VOTE HAKKINDA</div>
+<div class="kicker">ABOUT MYBIG5VOTE</div>
 <h2>Bağımsız Hayran Projesi</h2>
 <div class="about-grid">
 <article class="about">
 <h3>Resmî bağlantı açıklaması</h3>
 <p>
-MyBig5Vote, Big5 hayranları tarafından bağımsız olarak hazırlanmıştır
-bir fan oylama projesidir. Big5'in inşaat şirketi,
-yayıncının veya ürünlerinin resmî internet sitesi
-değildir ve bağlantı bağlantısı yoktur.
+MyBig5Vote, Big5 hayranları tarafından hazırlanmış bağımsız
+bir fan oylama projesidir. Big5'in, yapım şirketinin,
+yayıncının veya organizatörlerin resmî internet sitesi
+değildir ve bunlarla bağlantısı yoktur.
 </p>
 </article>
 <article class="about">
 <h3>Arşiv ve sonuçlar</h3>
 <p>
-2.sezon oylamaları tamamlanmıştır. Yalnızca bu sayfa
-geçmiş oylamaların sonuçları ve istatistikleri
+Season 2 oylamaları tamamlanmıştır. Bu sayfa yalnızca
+geçmiş oylamaların sonuçlarını ve istatistiklerini
 arşivlemek amacıyla yayındadır. Yeni oy kabul edilmez.
 </p>
 </article>
 </div>
 <p class="notice" style="margin-top:15px">
-Oy veren kişinin e-posta adresleri, hesap bilgileri veya
-bireysel oy tercihleri ​​gösterilmez. Yalnızca toplu istatistikler yayımlanır.
+Oy veren kişilerin e-posta adresleri, hesap bilgileri veya
+bireysel oy tercihleri gösterilmez. Yalnızca toplu istatistikler yayımlanır.
 </p>
 </section>
 </main>
 
-<altbilgi>
-<strong>MYBIG5VOTE · 2. SEZON</strong>
-<p>Bağımsız Taraftar Oylama Projesi</p>
+<footer>
+<strong>MYBIG5VOTE · SEASON 2</strong>
+<p>Independent Fan Voting Project</p>
 <p>© 2026 MyBig5Vote · Bağımsız hayran arşivi</p>
 </footer>
 
 <script>
 'use strict';
 
-sabit SUPABASE_URL =
-' https://zgyxndafmqqvhbiejynz.supabase.co ';
+const SUPABASE_URL =
+'https://zgyxndafmqqvhbiejynz.supabase.co';
 
-sabit SUPABASE_KEY =
+const SUPABASE_KEY =
 'sb_publishable_fes8xN3OvZZGw3bs5prjVg_F-94rPc1';
 
-sabit roller = [
-'Ana Vokal',
-'Baş Vokal',
-'Alt Ses 1',
-'Alt Ses 2',
-'Baş Dansçı',
-'Görsel'
+const roles = [
+'Main Vocal',
+'Lead Vocal',
+'Sub Vocal 1',
+'Sub Vocal 2',
+'Main Dancer',
+'Visual'
 ];
 
 const $ = id => document.getElementById(id);
 
 const esc = value => String(value ?? '').replace(
 /[&<>"']/g,
-karakter => ({
+char => ({
 '&':'&amp;',
 '<':'&lt;',
 '>':'&gt;',
-''':'&quot;',
+'"':'&quot;',
 "'":'&#39;'
-})[karakter]
+})[char]
 );
 
-asenkron fonksiyon rpcFetch(name) {
-sabit yanıt = await getir(
+async function rpcFetch(name) {
+const response = await fetch(
 SUPABASE_URL + '/rest/v1/rpc/' + name,
 {
-yöntem:'POST',
-başlıklar:{
+method:'POST',
+headers:{
 apikey:SUPABASE_KEY,
-Yetkilendirme: 'Taşıyıcı ' + SUPABASE_KEY,
+Authorization:'Bearer ' + SUPABASE_KEY,
 'Content-Type':'application/json'
 },
-vücut:'{}'
+body:'{}'
 }
 );
 
-eğer (!response.ok) {
+if (!response.ok) {
 const detail = await response.text().catch(() => '');
-yeni bir Hata fırlat(
-ad + ' · HTTP ' + yanıt durumu +
-(detay ? ' · ' + detay.dilim(0,180) : '')
+throw new Error(
+name + ' · HTTP ' + response.status +
+(detail ? ' · ' + detail.slice(0,180) : '')
 );
 }
 
 const data = await response.json();
-Eğer dizi veri değilse, {
+if (!Array.isArray(data)) {
 throw new Error('Beklenmeyen sonuç biçimi: ' + name);
 }
-Veri döndür;
+return data;
 }
 
-fonksiyon renderIndividual(div, veri, hedef) {
-sabit satırlar = veri
+function renderIndividual(div, data, target) {
+const rows = data
 .filter(item => item.division === div)
-.sırala((a,b) =>
-Sayı(b.oy_sayısı) - Sayı(a.oy_sayısı) ||
+.sort((a,b) =>
+Number(b.vote_count) - Number(a.vote_count) ||
 String(a.contestant_name).localeCompare(String(b.contestant_name),'tr')
 );
 
-eğer (satır sayısı yeterli değilse) {
+if (!rows.length) {
 $(target).innerHTML =
 '<p class="empty">Bu kategoride gösterilecek oy bulunamadı.</p>';
-geri dönmek;
+return;
 }
 
 $(target).innerHTML = rows.map((item,index) => `
@@ -298,43 +298,43 @@ $(target).innerHTML = rows.map((item,index) => `
 <span class="person">${esc(item.contestant_name)}</span>
 <span class="score">
 <strong>${Number(item.vote_count)||0} oy</strong>
-%${Number(item.percentage||0).toFix(1).replace('.',',')}
+%${Number(item.percentage||0).toFixed(1).replace('.',',')}
 </span>
 </div>
 `).join('');
 }
 
-fonksiyon renderDream(div, veri, hedef) {
-sabit html = [];
+function renderDream(div, data, target) {
+const html = [];
 
-(rollerin sabit rolü için) {
-sabit satırlar = veri
+for (const role of roles) {
+const rows = data
 .filter(item => item.division === div && item.role === role)
-.sırala((a,b) =>
-Sayı(b.oy_sayısı) - Sayı(a.oy_sayısı) ||
+.sort((a,b) =>
+Number(b.vote_count) - Number(a.vote_count) ||
 String(a.contestant_name).localeCompare(String(b.contestant_name),'tr')
 );
 
 const highest = Number(rows[0]?.vote_count) || 0;
-sabit liderler = en yüksek > 0
-? satırlar.filtrele(öğe => Sayı(öğe.oy_sayısı) === en yüksek)
+const leaders = highest > 0
+? rows.filter(item => Number(item.vote_count) === highest)
 : [];
 
-let body = '<p class="empty">Henüz grup oyunu bulunamadı.</p>';
+let body = '<p class="empty">Henüz grup oyu bulunamadı.</p>';
 
-eğer (liderlerin uzunluğu) {
-gövde = liderler.harita(öğe => `
+if (leaders.length) {
+body = leaders.map(item => `
 <div class="leader">
 <strong>${esc(item.contestant_name)}</strong>
 <span>
 ${Number(item.vote_count)||0} oy ·
-%${Number(item.percentage||0).toFix(1).replace('.',',')}
+%${Number(item.percentage||0).toFixed(1).replace('.',',')}
 </span>
 </div>
 `).join('');
 
-eğer (liderlerin uzunluğu > 1) {
-body += '<p class="empty">Bu özgürlüğün özgürlüğü var.</p>';
+if (leaders.length > 1) {
+body += '<p class="empty">Bu pozisyonda eşitlik var.</p>';
 }
 }
 
@@ -349,35 +349,35 @@ ${body}
 $(target).innerHTML = html.join('');
 }
 
-fonksiyon updateSummary(birey, rüya) {
-sabit individualTotal = individual.reduce(
-(toplam, öğe) => toplam + (Sayı(öğe.oy_sayısı)||0), 0
+function updateSummary(individual, dream) {
+const individualTotal = individual.reduce(
+(sum,item) => sum + (Number(item.vote_count)||0), 0
 );
 
-sabit grupToplam = rüya.indirge(
-(toplam, öğe) => toplam + (Sayı(öğe.oy_sayısı)||0), 0
+const groupTotal = dream.reduce(
+(sum,item) => sum + (Number(item.vote_count)||0), 0
 );
 
 $('totalIndividual').textContent =
 individualTotal.toLocaleString('tr-TR');
 
 $('totalGroup').textContent =
-grupToplam.toLocaleString('tr-TR');
+groupTotal.toLocaleString('tr-TR');
 
 $('summaryStatus').textContent =
 'Sonuç verileri başarıyla yüklendi.';
 }
 
-asenkron fonksiyon loadResults() {
+async function loadResults() {
 $('summaryStatus').textContent = 'Sonuçlar yükleniyor…';
 
-denemek {
-const [birey, rüya] = await Promise.all([
+try {
+const [individual, dream] = await Promise.all([
 rpcFetch('get_public_individual_results_v3'),
 rpcFetch('get_public_dream_group_results_v2')
 ]);
 
-renderIndividual('kız grubu',bireysel,'kızSonuçları');
+renderIndividual('girlband',individual,'girlResults');
 renderIndividual('boyband',individual,'boyResults');
 renderDream('girlband',dream,'girlDreamResults');
 renderDream('boyband',dream,'boyDreamResults');
@@ -387,8 +387,8 @@ updateSummary(individual,dream);
 } catch(error) {
 console.error('Arşiv sonuçları yüklenemedi:',error);
 
-sabit mesaj =
-'Sonuçlar şu anda yüklenmedi. Veri tabanı bağlantısı veya sağlayıcının açık sonuçlarının kontrol edilmesi.';
+const message =
+'Sonuçlar şu anda yüklenemedi. Veritabanı bağlantısı veya herkese açık sonuç fonksiyonları kontrol edilmeli.';
 
 [
 'girlResults',
@@ -399,13 +399,13 @@ sabit mesaj =
 $(id).textContent = message;
 });
 
-$('summaryStatus').textContent = mesaj;
+$('summaryStatus').textContent = message;
 $('totalIndividual').textContent = '—';
 $('totalGroup').textContent = '—';
 }
 }
 
-Sonuçları yükle();
+loadResults();
 </script>
 </body>
 </html>
